@@ -1,0 +1,129 @@
+/* 冬日旅行记 · 访问统计前端样式（性别选择弹窗 + 点赞状态） */
+.cbm-gender-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(2, 12, 24, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+.cbm-gender-card {
+    width: 100%;
+    max-width: 360px;
+    background: #082539;
+    color: #eaf6ff;
+    border: 1px solid rgba(154, 220, 255, 0.32);
+    border-radius: 18px;
+    padding: 26px 24px 22px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.cbm-gender-icon { font-size: 28px; color: #9adcff; margin-bottom: 6px; }
+.cbm-gender-card h3 { font-size: 19px; font-weight: 800; color: #f2fbff; margin: 0 0 10px; }
+.cbm-gender-card p { font-size: 13px; line-height: 1.7; color: #b6d2e6; margin: 0 0 18px; }
+.cbm-gender-actions { display: flex; gap: 12px; }
+.cbm-gender-btn {
+    flex: 1;
+    min-height: 48px;
+    border-radius: 999px;
+    border: 1px solid rgba(154, 220, 255, 0.45);
+    background: #f4fbff;
+    color: #061826;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.cbm-gender-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3); background: #ffffff; }
+.cbm-gender-btn:focus-visible { outline: 3px solid #9adcff; outline-offset: 3px; }
+
+/* 分享海报弹窗：点"分享"展示海报图片，长按可保存/转发 */
+.cbm-share-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 5001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(2, 12, 24, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+.cbm-share-mask[hidden] { display: none; }
+.cbm-share-card {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    max-height: calc(100vh - 36px);
+    overflow-y: auto;
+    background: #082539;
+    color: #eaf6ff;
+    border: 1px solid rgba(154, 220, 255, 0.32);
+    border-radius: 18px;
+    padding: 22px 20px 18px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.cbm-share-card h3 { font-size: 18px; font-weight: 800; color: #f2fbff; margin: 0 0 6px; }
+.cbm-share-tip { font-size: 12.5px; line-height: 1.6; color: #b6d2e6; margin: 0 0 12px; }
+.cbm-share-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid rgba(154, 220, 255, 0.25);
+    background: #ffffff;
+    /* 保留微信/浏览器长按图片的保存菜单 */
+    -webkit-touch-callout: default;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+.cbm-share-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.cbm-share-btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 999px;
+    border: 1px solid rgba(154, 220, 255, 0.45);
+    background: #f4fbff;
+    color: #061826;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.cbm-share-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3); background: #ffffff; }
+.cbm-share-btn:focus-visible { outline: 3px solid #9adcff; outline-offset: 3px; }
+.cbm-share-btn[hidden] { display: none; }
+.cbm-share-url { margin: 12px 0 0; font-size: 11.5px; color: #8fb4cc; word-break: break-all; }
+.cbm-share-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid rgba(154, 220, 255, 0.35);
+    background: rgba(8, 37, 57, 0.9);
+    color: #eaf6ff;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+}
+.cbm-share-close:hover { background: #f4fbff; color: #061826; }
+.cbm-share-close:focus-visible { outline: 3px solid #9adcff; outline-offset: 3px; }
+
+/* 点赞选中态 */
+.stat-item.clickable.liked .stat-value,
+[data-liked="true"] { color: #fbbf24; }
