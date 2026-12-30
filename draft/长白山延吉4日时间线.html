@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>长白秘境 · 雪国延吉 — 4日行程时间线（12.11–12.14）</title>
+<style>
+  :root{
+    --paper:#ecf1f7;
+    --card:#fff;
+    --ink:#1b2a44;
+    --muted:#66788f;
+    --line:#d9e2ec;
+    --night1:#0d1830;
+    --night2:#1c3357;
+    --amber:#e8930c;
+    --c-rest:#94a3b8;
+    --c-taxi:#0ea5e9;
+    --c-flight:#4f46e5;
+    --c-bus:#0369a1;
+    --c-sight:#d97706;
+    --c-meal:#e11d48;
+    --c-spa:#7c3aed;
+    --c-hotel:#64748b;
+    --c-free:#059669;
+    --c-walk:#14b8a6;
+    --c-sleep:#475569;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(79,70,229,.05), transparent 42%),
+      radial-gradient(circle at 88% 8%, rgba(232,147,12,.06), transparent 38%),
+      radial-gradient(rgba(255,255,255,.85) 1.1px, transparent 1.3px);
+    background-size:auto,auto,26px 26px;
+  }
+  /* ===== 顶部 hero ===== */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(160deg,var(--night1) 0%,var(--night2) 58%,#274b7d 100%);
+    color:#f4f8fd;
+    padding:44px 44px 40px;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1.4px);
+    background-size:34px 34px;background-position:7px 11px;opacity:.14;
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:4px;
+    background:linear-gradient(90deg,#7dd3fc,#e8930c 55%,#f43f5e);
+    opacity:.9;
+  }
+  .hero-inner{max-width:1680px;margin:0 auto;position:relative;z-index:1;display:flex;gap:32px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+  .kicker{font-size:11px;letter-spacing:.42em;color:#9db8dd;margin-bottom:14px}
+  h1{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-weight:900;font-size:clamp(30px,4.2vw,54px);letter-spacing:.06em;line-height:1.18}
+  .subtitle{margin-top:14px;font-size:13px;color:#c3d2e6;line-height:1.9}
+  .subtitle b{color:#f0b45c;font-weight:600}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:6px}
+  .stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 16px;text-align:center;min-width:84px}
+  .stat .v{font-size:22px;font-weight:800;color:#f0b45c;font-variant-numeric:tabular-nums}
+  .stat .k{font-size:10px;color:#a9bdd8;margin-top:3px;letter-spacing:.12em}
+  /* ===== 图例 ===== */
+  .legend{max-width:1680px;margin:20px auto 0;padding:0 22px;display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center}
+  .legend .lt{font-size:11px;color:var(--muted);letter-spacing:.2em;margin-right:2px}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#41546e;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--k);flex:none}
+  /* ===== 四列网格 ===== */
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(320px,1fr));gap:16px;max-width:1680px;margin:16px auto 0;padding:0 16px 8px}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(27,42,68,.06)}
+  .dhead{padding:15px 16px 13px;background:linear-gradient(180deg,#fff, #fbfdff);border-bottom:1px solid var(--line);border-top:4px solid var(--dc)}
+  .dtop{display:flex;align-items:baseline;gap:10px}
+  .dbadge{font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--dc)}
+  .ddate{font-size:15px;font-weight:800}
+  .droute{font-size:12px;color:var(--ink);margin-top:7px;font-weight:600}
+  .dmeta{font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.75}
+  .dtip{display:inline-block;font-size:10.5px;margin-top:9px;padding:3.5px 9px;border-radius:999px;background:color-mix(in srgb,var(--dc) 9%,#fff);border:1px solid color-mix(in srgb,var(--dc) 30%,#fff);color:color-mix(in srgb,var(--dc) 78%,#1b2a44);font-weight:600}
+  /* ===== 时间轴 ===== */
+  .trackwrap{display:flex}
+  .axis{width:46px;flex:none;position:relative;background:#f7fafd;border-right:1px solid var(--line)}
+  .hl{position:absolute;right:7px;transform:translateY(-50%);font-size:9px;color:#93a3b8;font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap}
+  .track{flex:1;position:relative;border-left:2px solid #c7d3e2}
+  .gridline{position:absolute;left:0;right:0;border-top:1px dashed #e5ebf3}
+  .gridline.daystart{border-top:1px solid #ccd7e4}
+  /* ===== 时间块 ===== */
+  .blk{position:absolute;left:7px;right:6px;border-radius:7px;padding:2.5px 8px;overflow:hidden;cursor:default;
+    border:1px solid color-mix(in srgb,var(--k) 38%,#fff);
+    border-left:4px solid var(--k);
+    background:color-mix(in srgb,var(--k) 7%,#fff);}
+  .blk:hover{box-shadow:0 4px 14px rgba(27,42,68,.16);transform:translateY(-1px);z-index:5}
+  .blk.opt{border-style:dashed;background:color-mix(in srgb,var(--k) 5%,#fff)}
+  .blk.rest{--k:var(--c-rest)}
+  .blk.taxi{--k:var(--c-taxi)}
+  .blk.flight{--k:var(--c-flight)}
+  .blk.bus{--k:var(--c-bus)}
+  .blk.sight{--k:var(--c-sight)}
+  .blk.meal{--k:var(--c-meal)}
+  .blk.spa{--k:var(--c-spa)}
+  .blk.hotel{--k:var(--c-hotel)}
+  .blk.free{--k:var(--c-free)}
+  .blk.walk{--k:var(--c-walk)}
+  .blk.sleep{--k:var(--c-sleep);background:repeating-linear-gradient(-45deg,#eef2f7 0 7px,#e6ebf3 7px 14px)}
+  .bt{font-size:11px;font-weight:600;line-height:1.3;color:#20304a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mini .bt{font-size:9px;line-height:1.15;font-weight:500}
+  .ts{font-weight:800;color:var(--k);font-variant-numeric:tabular-nums;margin-right:4px;font-size:.94em}
+  .bd{font-size:9.5px;line-height:1.42;color:var(--muted);margin-top:1.5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+  .te{position:absolute;right:7px;bottom:2px;font-size:8.5px;color:#9aabbe;font-variant-numeric:tabular-nums}
+  /* ===== 页脚 ===== */
+  .foot{max-width:1680px;margin:14px auto 0;padding:0 16px 46px}
+  .tips{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 26px;box-shadow:0 6px 24px rgba(27,42,68,.05)}
+  .tips h3{grid-column:1/-1;font-family:"Noto Serif SC","Songti SC",serif;font-size:15px;letter-spacing:.14em;margin-bottom:6px}
+  .tips h3::before{content:"❄ ";color:#7db4e8}
+  .tips ul{display:contents}
+  .tips li{list-style:none;font-size:11.5px;color:#41546e;line-height:1.75;padding-left:16px;position:relative}
+  .tips li::before{content:"·";position:absolute;left:2px;color:var(--amber);font-weight:900}
+  .disc{margin-top:14px;font-size:10.5px;color:#93a3b8;text-align:center;letter-spacing:.06em}
+  @media (max-width:1300px){.grid{grid-template-columns:repeat(2,minmax(300px,1fr))}}
+  @media (max-width:700px){.grid{grid-template-columns:1fr}.hero{padding:32px 22px}}
+  /* ===== 打印 / PDF：单页海报，不折列、不丢色 ===== */
+  @media print{
+    @page{size:1720px 2000px;margin:0}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{background-image:none}
+    .blk:hover{transform:none;box-shadow:none}
+    .grid,.legend,.foot{max-width:none}
+    /* 打印视口宽度不可靠，强制四列不折行 */
+    .grid{grid-template-columns:repeat(4,minmax(300px,1fr))}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="kicker">2026 WINTER · NORTHEAST CHINA</div>
+      <h1>长白秘境 · 雪国延吉</h1>
+      <div class="subtitle">
+        4 天 3 晚 · 8 人团 · 航班 <b>DEMO01</b>（12.11 浦东T1 08:15 → 延吉 11:00）/ <b>DEMO02</b>（12.14 延吉 19:50 → 浦东T1 23:00）<br>
+        二道白河 ×2 晚（金水鹤温泉酒店）→ 延吉 ×1 晚（星程酒店）· 全程约 -20℃，请备泳装、暖贴与防滑雪靴
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v">4</div><div class="k">天 3 晚</div></div>
+      <div class="stat"><div class="v">2</div><div class="k">段航班</div></div>
+      <div class="stat"><div class="v">9</div><div class="k">核心景点</div></div>
+      <div class="stat"><div class="v">3</div><div class="k">次温泉</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="legend" id="legend"><span class="lt">图例</span></div>
+
+<main class="grid" id="grid"></main>
+
+<footer class="foot">
+  <div class="tips">
+    <h3>温馨提示</h3>
+    <ul>
+      <li>天池能否看到取决于当日天气，恶劣天气景区会关闭天池，届时退还到站车 80 元</li>
+      <li>温泉为占床赠送、含一次入内，请自备泳装，不泡不退</li>
+      <li>雪岭娱乐项目（雪地摩托／马拉爬犁）、朝鲜族服装写真、延吉洗浴均为自费，图中以虚线框标出</li>
+      <li>随身必带：身份证、暖贴、防滑雪靴、防水手套；低温下手机掉电快，贴暖贴或放贴身口袋</li>
+      <li>可带回：水上市场泡菜、大酱、打糕；云顶市集与稻米驿站的主题文创</li>
+    </ul>
+  </div>
+  <div class="disc">本时间线为预演排期（打车、值机、排队、用餐等均为估算）· 实际以导游与景区当日安排为准 · 示例行程</div>
+</footer>
+
+<script>
+const PXH = 54;          // 每小时对应像素：块高度严格按分钟等比
+const START = 4.5;       // 时间轴起点 04:30
+const END = 25;          // 时间轴终点 次日 01:00
+
+const CATS = {
+  rest:   {n:"起床 / 休整",      icon:"🌙", k:"var(--c-rest)"},
+  taxi:   {n:"打车 / 市内交通",  icon:"🚕", k:"var(--c-taxi)"},
+  flight: {n:"航班 / 机场流程",  icon:"✈️", k:"var(--c-flight)"},
+  bus:    {n:"大巴 / 景区环保车", icon:"🚌", k:"var(--c-bus)"},
+  sight:  {n:"景点游览",          icon:"🎫", k:"var(--c-sight)"},
+  meal:   {n:"餐饮",              icon:"🍜", k:"var(--c-meal)"},
+  spa:    {n:"温泉 / 洗浴",       icon:"♨️", k:"var(--c-spa)"},
+  hotel:  {n:"酒店 / 入住",       icon:"🏨", k:"var(--c-hotel)"},
+  free:   {n:"自由活动 / 夜市",   icon:"🏮", k:"var(--c-free)"},
+  walk:   {n:"City Walk",         icon:"🚶", k:"var(--c-walk)"},
+  sleep:  {n:"睡眠",              icon:"😴", k:"var(--c-sleep)"},
+};
+
+const DAYS = [
+{ n:1, date:"12月11日 · 周五", route:"上海浦东T1 ✈ 延吉 → 长白山二道白河", color:"#4f46e5",
+  hotel:"二道白河镇 · 金水鹤温泉酒店（四钻 · 占床含温泉）",
+  meals:"早 — · 午 — · 晚 自理",
+  tip:"✈ DEMO01 08:15–11:00 · 温泉 18:30–20:00，泳装随身",
+  items:[
+    {s:"05:15",e:"05:30",c:"rest",  t:"起床 · 行装最后检查", d:"身份证 · 泳装 · 暖贴 · 充电宝"},
+    {s:"05:30",e:"06:15",c:"taxi",  t:"打车 → 浦东机场 T1", d:"约 45 分钟 · 清晨路况好，留足冗余"},
+    {s:"06:15",e:"06:50",c:"flight",t:"值机 · 行李托运", d:"值机柜台 · 8 人团集合，带好身份证"},
+    {s:"06:50",e:"07:25",c:"flight",t:"安检 · 步行至登机口", d:"今日早餐不含，可在机场购买带上飞机"},
+    {s:"07:25",e:"07:45",c:"flight",t:"候机"},
+    {s:"07:45",e:"08:15",c:"flight",t:"登机 · 推出滑行"},
+    {s:"08:15",e:"11:00",c:"flight",t:"DEMO01 浦东T1 → 延吉朝阳川", d:"飞行约 2 小时 45 分 · 含机上餐食"},
+    {s:"11:00",e:"11:20",c:"flight",t:"落地 · 滑行 · 下机"},
+    {s:"11:20",e:"12:00",c:"flight",t:"取行李 · 接机集合", d:"出口举牌集合 · 换乘旅游大巴"},
+    {s:"12:00",e:"14:00",c:"bus",   t:"旅游大巴 → 二道白河镇", d:"车程约 2 小时 · 午餐不含，可提前备干粮"},
+    {s:"14:00",e:"14:45",c:"meal",  t:"午餐（自理）", d:"镇上餐馆 · 东北菜 / 朝鲜族料理"},
+    {s:"14:50",e:"15:20",c:"hotel", t:"入住 · 金水鹤温泉酒店", d:"占床赠送火山温泉一次，今晚使用"},
+    {s:"15:20",e:"17:15",c:"rest",  t:"房间休整 · 自由活动", d:"补觉回血 · 充电 · 窗边看雪"},
+    {s:"17:30",e:"18:20",c:"meal",  t:"晚餐（自理）"},
+    {s:"18:30",e:"20:00",c:"spa",   t:"♨ 长白山火山真温泉", d:"酒店室内温泉+泳池 18:30–20:00 · 硫磺矿物泉 60–80℃ · 自备泳装"},
+    {s:"20:10",e:"21:10",c:"sight", t:"夜游 · 长白山恩都里", d:"满族民俗国风街区 · 萨满鼓 · 火舞 · 仙女巡游（自由活动 60 分钟）"},
+    {s:"21:10",e:"21:30",c:"walk",  t:"漫步返回酒店"},
+    {s:"22:30",e:"24:00",c:"sleep", t:"入睡", d:"明早 06:30 起 · 赶雾凇漂流晨雾"},
+  ]},
+{ n:2, date:"12月12日 · 周六", route:"雾凇漂流 → 长白山北景区（天池）→ 云顶市集", color:"#0284c7",
+  hotel:"二道白河镇 · 金水鹤温泉酒店（第 2 晚）",
+  meals:"早 酒店 · 午 自理 · 晚 自理",
+  tip:"🏔 今日核心：天池 · 能否看到取决于天气",
+  items:[
+    {s:"06:30",e:"07:00",c:"rest",  t:"起床 · 穿戴", d:"防水外层 + 雪靴 · 手机贴暖贴防冻关机"},
+    {s:"07:00",e:"07:15",c:"taxi",  t:"车赴雾凇漂流点", d:"二道白河镇内，车程约 10 分钟"},
+    {s:"07:15",e:"08:15",c:"sight", t:"🛶 长白山雾凇漂流", d:"换防水装备 · 漂流约 40 分钟 · 晨雾 + 两岸雾凇，冬日限定仙境"},
+    {s:"08:15",e:"08:35",c:"taxi",  t:"返回酒店"},
+    {s:"08:35",e:"09:00",c:"meal",  t:"酒店早餐", d:"07:00–09:00 供应 · 吃暖和 · 备上山干粮零食"},
+    {s:"09:25",e:"09:55",c:"bus",   t:"大巴 → 北景区山门", d:"车程约 30 分钟"},
+    {s:"10:00",e:"10:20",c:"sight", t:"检票 · 换乘环保车", d:"门票 + 摆渡车已含"},
+    {s:"10:20",e:"11:00",c:"bus",   t:"环保车上山", d:"观垂直景观带 · 一天两个季节"},
+    {s:"11:00",e:"11:35",c:"bus",   t:"倒站车 · 登主峰", d:"到站车 80 元已含 · 连续盘山弯道"},
+    {s:"11:35",e:"12:20",c:"sight", t:"🏔 长白山天池 · 天文峰", d:"海拔 2691 米 · 火山口湖 · 天气恶劣会关闭，届时退到站车费"},
+    {s:"12:20",e:"12:50",c:"bus",   t:"倒站车下山 · 换环保车"},
+    {s:"12:50",e:"13:20",c:"meal",  t:"午餐（自理）", d:"自带干粮 / 山上休息点简餐"},
+    {s:"13:20",e:"13:40",c:"bus",   t:"环保车 → 瀑布区"},
+    {s:"13:40",e:"14:40",c:"sight", t:"💦 长白瀑布 · 聚龙泉 · 温泉鸡蛋", d:"落差 68 米 · 露天温泉群 · 步行往返约 1 小时"},
+    {s:"14:40",e:"15:00",c:"bus",   t:"环保车 → 绿渊潭"},
+    {s:"15:00",e:"15:30",c:"sight", t:"🌲 绿渊潭", d:"幽深绿谷 · 碧潭雪松"},
+    {s:"15:30",e:"15:50",c:"bus",   t:"环保车 → 小天池"},
+    {s:"15:50",e:"16:20",c:"sight", t:"🎬 小天池", d:"《雪山飞狐》拍摄基地"},
+    {s:"16:20",e:"16:50",c:"bus",   t:"环保车返回山门"},
+    {s:"17:00",e:"17:25",c:"bus",   t:"大巴返回二道白河镇"},
+    {s:"17:40",e:"18:20",c:"meal",  t:"晚餐（自理）"},
+    {s:"18:30",e:"20:00",c:"spa",   t:"♨ 酒店温泉 · 二刷", d:"室内温泉+泳池 18:30–20:00 · 走了一天山，泡汤解乏"},
+    {s:"20:10",e:"21:30",c:"free",  t:"🏮 云顶市集 · 长白万巷步行街", d:"冰糖葫芦 · 烤地瓜 · 粘豆包 · 手作文创 · 顺路打卡稻米驿站"},
+    {s:"21:30",e:"21:50",c:"walk",  t:"漫步返回酒店"},
+    {s:"22:30",e:"24:00",c:"sleep", t:"入睡", d:"明日 07:30 起 · 退房转场延吉"},
+  ]},
+{ n:3, date:"12月13日 · 周日", route:"驯鹿园 → 雪岭林海雪原 → 延吉", color:"#7c3aed",
+  hotel:"延吉市区 · 星程酒店",
+  meals:"早 酒店 · 午 含（团餐）· 晚 自理",
+  tip:"🦌 雪岭娱乐项目与晚间洗浴均为自费",
+  items:[
+    {s:"07:30",e:"07:50",c:"rest",  t:"起床 · 整理行李", d:"检查遗落物品 · 行李随大巴"},
+    {s:"07:50",e:"08:30",c:"meal",  t:"酒店早餐"},
+    {s:"08:30",e:"08:45",c:"hotel", t:"退房 · 行李装车"},
+    {s:"09:00",e:"10:10",c:"sight", t:"🦌 雪绒花乐园 · 驯鹿园", d:"手持苔藓喂驯鹿 · 鄂温克撮罗子 · 北欧风合影 · 偶遇梅花鹿"},
+    {s:"10:20",e:"11:20",c:"bus",   t:"车赴雪岭景区", d:"车程约 1 小时 · 安图与和龙交界 · 仙峰国家森林公园"},
+    {s:"11:20",e:"12:30",c:"sight", t:"❄ 雪岭 · 木栈道穿行雪原", d:"老爷岭「小雪乡」· 雾凇带 · 雪蘑菇 · 晴日远眺长白山主峰"},
+    {s:"12:30",e:"13:20",c:"meal",  t:"午餐（含 · 团餐）"},
+    {s:"13:20",e:"14:20",c:"free",  t:"🛷 雪岭深度游（自选自费）", d:"雪地摩托 / 马拉爬犁穿越林海 · 与驯鹿近距离互动", opt:1},
+    {s:"14:30",e:"15:30",c:"bus",   t:"车赴延吉市区", d:"车程约 1 小时 · 「北方小韩国」朝鲜族过半"},
+    {s:"15:30",e:"16:00",c:"hotel", t:"入住 · 延吉星程酒店"},
+    {s:"16:10",e:"17:30",c:"walk",  t:"🚶 延边大学 City Walk · 弹幕墙", d:"满街韩文招牌 · 手持延吉限定咖啡 · 氛围感打卡"},
+    {s:"17:40",e:"19:10",c:"meal",  t:"晚餐（自理）· 延吉烤肉", d:"大叹号啤酒屋 / 釜元烤肉串吧 / 百年石锅饭"},
+    {s:"19:20",e:"20:40",c:"free",  t:"🌃 延吉夜景", d:"弹幕墙夜景 · 市场小吃 · 韩风街拍"},
+    {s:"20:50",e:"22:20",c:"spa",   t:"🧖 朝鲜式洗浴（自选）", d:"银浦洗浴：搓澡 + 汗蒸几十元 · 提供一次性洗漱用品", opt:1},
+    {s:"22:30",e:"24:00",c:"sleep", t:"回酒店入睡", d:"早起者明日 05:00 可赴水上市场"},
+  ]},
+{ n:4, date:"12月14日 · 周一", route:"延吉民俗村 · City Walk ✈ 上海浦东T1", color:"#d97706",
+  hotel:"—（当晚跨日到家）",
+  meals:"早 酒店 · 午 / 晚 自理",
+  tip:"✈ DEMO02 19:50–23:00 · 早起可赶水上市场 05:00",
+  items:[
+    {s:"05:00",e:"07:00",c:"free",  t:"🌅 水上市场早市（自选）", d:"营业约 05:00–08:00 · 泡菜 · 大酱 · 打糕 · 雪浓汤 · 三语交织的烟火气", opt:1},
+    {s:"07:30",e:"08:10",c:"meal",  t:"酒店早餐", d:"未赶早市者睡到自然醒"},
+    {s:"08:30",e:"09:00",c:"hotel", t:"整理行李 · 退房"},
+    {s:"09:10",e:"10:40",c:"sight", t:"🏘 延吉中国朝鲜民俗村", d:"依山伴水民族村寨 · 荡秋千 · 压跷跷板 · 打糕制作体验 · 自选自费朝鲜族服装写真"},
+    {s:"10:50",e:"11:50",c:"walk",  t:"📸 弹幕墙地标 · 收官打卡", d:"满目韩语标牌 · 随手拍韩风大片"},
+    {s:"12:00",e:"13:00",c:"meal",  t:"午餐（自理）", d:"全州拌饭 / 恩评馆冷面+蜂蜜锅包肉 / 千里马参鸡汤"},
+    {s:"13:10",e:"14:00",c:"free",  t:"☕ 劳顶笨咖啡（Rotty Bun）", d:"延吉本土网红咖啡店"},
+    {s:"14:00",e:"16:20",c:"free",  t:"🛍 自由活动 · 采买手信", d:"西市场 / 新兴街特产 · 或回酒店大堂休息"},
+    {s:"16:40",e:"17:00",c:"hotel", t:"集合 · 行李装车"},
+    {s:"17:05",e:"17:35",c:"taxi",  t:"大巴 → 延吉朝阳川机场", d:"市区车程约 20–30 分钟"},
+    {s:"17:35",e:"18:15",c:"flight",t:"值机 · 行李托运"},
+    {s:"18:15",e:"18:50",c:"flight",t:"安检 · 候机"},
+    {s:"18:50",e:"19:35",c:"flight",t:"登机"},
+    {s:"19:50",e:"23:00",c:"flight",t:"DEMO02 延吉 → 上海浦东T1", d:"飞行约 3 小时 10 分 · 含机上餐食"},
+    {s:"23:00",e:"23:40",c:"flight",t:"落地 · 下机 · 取行李"},
+    {s:"23:45",e:"24:45",c:"taxi",  t:"打车回家", d:"约 1 小时 · 跨日"},
+    {s:"24:45",e:"25:00",c:"rest",  t:"🏠 到家 · 行程结束", d:"12月15日 00:45"},
+  ]},
+];
+
+function toH(str){ const p = str.split(":").map(Number); return p[0] + p[1] / 60; }
+function fmtT(str){
+  const p = str.split(":").map(Number);
+  const hh = p[0] % 24, mm = p[1];
+  const t = String(hh).padStart(2,"0") + ":" + String(mm).padStart(2,"0");
+  return p[0] >= 24 ? t + "⁺¹" : t;
+}
+
+// 图例
+const legend = document.getElementById("legend");
+for (const key in CATS){
+  const c = CATS[key];
+  const s = document.createElement("span");
+  s.className = "chip";
+  s.innerHTML = '<span class="dot" style="--k:' + c.k + '"></span>' + c.icon + " " + c.n;
+  legend.appendChild(s);
+}
+
+// 四天四列
+const grid = document.getElementById("grid");
+DAYS.forEach(function(day, di){
+  const sec = document.createElement("section");
+  sec.className = "day";
+  sec.style.setProperty("--dc", day.color);
+
+  let head =
+    '<div class="dhead">' +
+      '<div class="dtop"><span class="dbadge">DAY ' + day.n + '</span><span class="ddate">' + day.date + '</span></div>' +
+      '<div class="droute">' + day.route + '</div>' +
+      '<div class="dmeta">🏨 ' + day.hotel + '<br>🍽 ' + day.meals + '</div>' +
+      '<div class="dtip">' + day.tip + '</div>' +
+    '</div>';
+
+  let track = '<div class="trackwrap"><div class="axis"></div><div class="track"></div></div>';
+  sec.innerHTML = head + track;
+
+  const axis = sec.querySelector(".axis");
+  const trk = sec.querySelector(".track");
+  const H = (END - START) * PXH;
+  axis.style.height = H + "px";
+  trk.style.height = H + "px";
+
+  // 小时刻度与网格线
+  for (let h = Math.ceil(START); h <= END; h++){
+    const y = (h - START) * PXH;
+    const lab = document.createElement("div");
+    lab.className = "hl";
+    lab.style.top = y + "px";
+    lab.textContent = fmtT(String(h).padStart(2,"0") + ":00");
+    axis.appendChild(lab);
+    const gl = document.createElement("div");
+    gl.className = "gridline" + (h % 6 === 0 ? " daystart" : "");
+    gl.style.top = y + "px";
+    trk.appendChild(gl);
+  }
+
+  // 时间块
+  day.items.forEach(function(it, i){
+    const s = toH(it.s), e = toH(it.e);
+    const cat = CATS[it.c];
+    const hpx = (e - s) * PXH;
+    const b = document.createElement("div");
+    b.className = "blk " + it.c + (it.opt ? " opt" : "") + (hpx < 24 ? " mini" : "");
+    b.style.top = ((s - START) * PXH) + "px";
+    b.style.height = Math.max(hpx, 12) + "px";
+    b.title = fmtT(it.s) + " – " + fmtT(it.e) + "　" + it.t + (it.d ? "\n" + it.d : "");
+
+    let html = '<div class="bt"><span class="ts">' + fmtT(it.s) + '</span>' + cat.icon + " " + it.t + "</div>";
+    if (it.d && hpx >= 44) html += '<div class="bd">' + it.d + "</div>";
+    if (hpx >= 64) html += '<span class="te">' + fmtT(it.e) + "</span>";
+    b.innerHTML = html;
+    trk.appendChild(b);
+  });
+
+  grid.appendChild(sec);
+});
+</script>
+</body>
+</html>

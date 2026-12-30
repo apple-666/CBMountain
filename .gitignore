@@ -1,0 +1,10 @@
+site/config.js
+backend/config.php
+.env*
+*.pem
+*.key
+node_modules/
+*.log
+data/
+AGENTS.md
+CLAUDE.md

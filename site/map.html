@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=1">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=1">
+    <meta name="theme-color" content="#04121f">
+
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>长白山秘境 · 冬日旅行记 4 日游</title>
+    <link rel="preload" as="image" href="assets/bg/bg-01-tianchi-snow.webp">
+    <link rel="stylesheet" href="style.css?v=20261217q">
+    <link rel="stylesheet" href="track.css?v=20261217b">
+</head>
+<body>
+    <!-- 键盘跳转链接 -->
+    <a class="skip-link" href="#mainContent">跳到主要内容</a>
+
+    <!-- 雪景动态背景（装饰元素，读屏忽略） -->
+    <div class="bg-stage" aria-hidden="true">
+        <div class="bg-slide is-active" id="bgSlideA"></div>
+        <div class="bg-slide" id="bgSlideB"></div>
+        <div class="bg-overlay"></div>
+    </div>
+    <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <span class="header-copyright">© 2026 CBMountain</span>
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="header-kicker">
+                        <span class="k-long">冬日旅行记 · 2026 WINTER · CHANGBAI MOUNTAIN · YANJI</span>
+                        <span class="k-short">冬日旅行记 · 2026 WINTER</span>
+                    </div>
+                    <h1>🏔️ 长白山秘境 · 延吉 4 日游</h1>
+                </div>
+                <div class="header-actions">
+                    <a class="back-home" href="index.html">← 返回首页</a>
+                    <a class="back-home" href="#" role="button" data-share-btn title="分享本页">🔗 分享</a>
+                    <a href="timeline.html" target="_blank" rel="noopener" class="pdf-download-btn" title="打开四天逐小时交互时间线（新标签）">📅 时间线</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <div class="main-content" id="mainContent" tabindex="-1">
+            <!-- 侧边栏 -->
+            <aside class="sidebar">
+                <!-- 统计 + 版权（轻量置顶） -->
+                <div class="side-topbar">
+                    <div class="stats-display">
+                        <div class="stat-item" title="总浏览量">
+                            <span class="stat-icon" aria-hidden="true">👀</span>
+                            <span class="stat-value" id="viewCount">0</span>
+                            <span class="stat-label">浏览</span>
+                        </div>
+                        <div class="stat-divider" aria-hidden="true"></div>
+                        <div class="stat-item clickable" id="likeBtn" role="button" tabindex="0" title="点击点赞" aria-label="点赞">
+                            <span class="stat-icon" aria-hidden="true">⭐</span>
+                            <span class="stat-value" id="likeCount">0</span>
+                            <span class="stat-label">点赞</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 快速定位工具栏 -->
+                <div class="panel panel-map">
+                    <h2>📍 快速定位</h2>
+                    <select id="locationSelect" class="location-select" aria-label="选择要查看的地点" onchange="focusLocation(this.value)">
+                        <option value="">-- 选择要查看的地点 --</option>
+                    </select>
+                    <div class="toolbar-buttons" style="margin-top: 10px;">
+                        <button type="button" onclick="fitAllMarkers()" class="toolbar-btn" style="width: 100%;">🔍 显示全部地点</button>
+                        <button type="button" id="routeToggleBtn" onclick="toggleDayRoute()" class="toolbar-btn" style="width: 100%; margin-top: 5px;">🛤️ 显示游览路线</button>
+                    </div>
+
+                    <!-- 地图容器 -->
+                    <div class="map-container" role="region" aria-label="高德行程地图" style="margin-top: 20px;">
+                        <div id="map" aria-label="长白山延吉行程地图"></div>
+                        <div class="day-filter" id="dayFilter" role="group" aria-label="按天筛选行程地点">
+                            <button type="button" class="day-filter-btn is-active" data-day="0" aria-pressed="true">全部</button>
+                            <button type="button" class="day-filter-btn" data-day="1" aria-pressed="false">DAY 1</button>
+                            <button type="button" class="day-filter-btn" data-day="2" aria-pressed="false">DAY 2</button>
+                            <button type="button" class="day-filter-btn" data-day="3" aria-pressed="false">DAY 3</button>
+                            <button type="button" class="day-filter-btn" data-day="4" aria-pressed="false">DAY 4</button>
+                            <button type="button" class="day-filter-btn day-filter-btn--ski" data-day="ski" aria-pressed="false">⛷️ 滑雪场</button>
+                        </div>
+                        <div id="mapWarn" class="map-warn" role="status" aria-live="polite" hidden></div>
+                        <div id="mapStatus" class="map-status" role="status" aria-live="polite" hidden></div>
+                        <div id="mapFatal" class="fatal" role="alert" aria-live="assertive" hidden>
+                            <div class="fatal-card">
+                                <div class="fatal-icon" aria-hidden="true">⚠️</div>
+                                <h3 id="fatalTitle"></h3>
+                                <p id="fatalDetail"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 酒店周边滑雪场 -->
+                <div class="panel">
+                    <h2>⛷️ 酒店周边滑雪场</h2>
+                    <div class="ski-list" id="skiList"></div>
+                    <p class="ski-tip">高德驾车估算 · 距最近酒店 50 km 内 · 打车时间/距离供参考</p>
+                </div>
+
+                <!-- 航班信息 -->
+                <div class="panel">
+                    <h2>✈️ 航班信息</h2>
+                    <div id="flightInfo"></div>
+                </div>
+
+                <!-- 酒店信息 -->
+                <div class="panel">
+                    <h2>🏨 住宿酒店</h2>
+                    <div id="hotelList"></div>
+                </div>
+
+                <!-- 行程概览 -->
+                <div class="panel">
+                    <h2>📅 行程概览</h2>
+                    <div class="itinerary-list" id="itineraryList"></div>
+                </div>
+
+                <!-- 详细时间表 -->
+                <div class="panel">
+                    <h2>🕘 详细时间表</h2>
+                    <div id="detailSchedule"></div>
+                </div>
+
+                <!-- 注意事项 -->
+                <div class="panel">
+                    <h2>⚠️ 重要提示</h2>
+                    <div class="tips-list" id="tipsList"></div>
+                </div>
+
+                <!-- 紧急联系方式 -->
+                <div class="panel">
+                    <h2>📞 紧急联系</h2>
+                    <div id="emergencyContacts"></div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <div class="bg-credit">背景雪景图：Wikimedia Commons · CC BY-SA / CC BY 4.0</div>
+
+    <!-- 高德配置、数据、预计算缓存与主应用 -->
+    <script src="config.js?v=20261217p"></script>
+    <script src="data.js?v=20261217q"></script>
+    <script src="route-cache.js?v=20261217p"></script>
+    <script src="track.js?v=20261217h"></script>
+    <script src="app.js?v=20261217q"></script>
+</body>
+</html>

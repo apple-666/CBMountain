@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=1">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=1">
+    <meta name="theme-color" content="#04121f">
+
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>长白山秘境 · 冬日旅行记 4 日游</title>
+    <meta name="description" content="长白山秘境 · 冬日旅行记 · 2026 冬 · 长白山 + 延吉 4 天 3 晚：天池、雾凇漂流、长白瀑布、雪岭、驯鹿园与延吉烟火。">
+    <link rel="preload" as="image" href="assets/bg/bg-01-tianchi-snow.webp">
+    <link rel="stylesheet" href="landing.css?v=20261217f">
+    <link rel="stylesheet" href="track.css?v=20261217b">
+</head>
+<body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <!-- 顶部导航 -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a class="brand" href="#top" aria-label="长白秘境 首页">
+                <span class="brand-mark" aria-hidden="true">❄</span>
+                <span class="brand-text">长白山秘境<small>冬日旅行记 · CHANGBAI 2026</small></span>
+            </a>
+            <nav class="main-nav" aria-label="主导航">
+                <a href="#highlights">旅程亮点</a>
+                <a href="#itinerary">四日行程</a>
+                <a href="#gallery">雪景相册</a>
+                <a href="#tips">出行贴士</a>
+                <a href="#timeline">📅 时间线</a>
+                <a href="#" role="button" data-share-btn title="分享本页">🔗 分享</a>
+                <a class="nav-cta" href="map.html">打开地图 <span aria-hidden="true">↘</span></a>
+            </nav>
+            <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav">菜单</button>
+        </div>
+    </header>
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航" hidden>
+        <a href="#highlights">旅程亮点</a>
+        <a href="#itinerary">四日行程</a>
+        <a href="#gallery">雪景相册</a>
+        <a href="#tips">出行贴士</a>
+        <a href="#timeline">📅 四天时间线</a>
+        <a href="#" role="button" data-share-btn>🔗 分享本页</a>
+        <a href="map.html">打开互动地图 ↘</a>
+    </nav>
+
+    <main id="main">
+        <!-- 全屏雪山 Hero -->
+        <section class="hero" id="top" aria-label="长白秘境 · 雪国延吉">
+            <div class="hero-bg" aria-hidden="true">
+                <div class="hero-slide is-active" id="heroSlideA"></div>
+                <div class="hero-slide" id="heroSlideB"></div>
+                <div class="hero-shade"></div>
+                <div class="hero-mist"></div>
+                <canvas id="heroSnow"></canvas>
+            </div>
+            <div class="hero-content">
+                <p class="hero-kicker">2026 WINTER · CHANGBAI MOUNTAIN · YANJI</p>
+                <div class="hero-org">冬日旅行记</div>
+                <h1 class="hero-title">长白山秘境</h1>
+                <p class="hero-sub">去天池看雪，在延吉过冬。<br>4 天 3 晚 · 上海往返 · 8 人团 · 12.11–12.14</p>
+                <p class="hero-original">CBMountain · 示例行程</p>
+                <div class="hero-actions">
+                    <a class="pill-btn" href="#timeline">查看四日时间线 <span aria-hidden="true">↘</span></a>
+                    <a class="ghost-link" href="map.html">直接打开互动地图 →</a>
+                </div>
+                <div class="hero-proof" aria-live="polite">
+                    <span>👀 已有 <b id="homeViews">0</b> 次浏览</span>
+                    <span>·</span>
+                    <span><b id="homeVisitors">0</b> 位同事访问</span>
+                    <button type="button" id="homeLikeBtn" class="hero-like-btn" aria-pressed="false">⭐ 点赞 <b id="homeLikes">0</b></button>
+                </div>
+            </div>
+            <div class="hero-scroll" aria-hidden="true"><span>SCROLL</span><i></i></div>
+            <div class="hero-credit">背景雪景：Wikimedia Commons · CC BY-SA / CC BY</div>
+        </section>
+
+        <!-- 关于旅程 -->
+        <section class="section intro" id="highlights">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <span class="eyebrow">关于这趟旅程</span>
+                    <h2>不止是一次旅行，<br>更是一场冰雪奇遇。</h2>
+                    <p>从上海浦东起飞，落地延吉，住进长白山脚下的温泉酒店。登天池、看长白瀑布、穿行雪岭林海，再回到延吉的弹幕墙、民俗村与水上市场，把冬天过得热气腾腾。</p>
+                </div>
+                <div class="stats reveal">
+                    <div class="stat"><strong>4<span>天</span>3<span>晚</span></strong><span>行程时长</span></div>
+                    <div class="stat"><strong>8<span>人</span></strong><span>精品小团</span></div>
+                    <div class="stat"><strong>2<span>晚</span></strong><span>温泉酒店</span></div>
+                    <div class="stat"><strong>-20<span>℃</span></strong><span>最低气温</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 四日行程 -->
+        <section class="section days" id="itinerary">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <span class="eyebrow">四日行程</span>
+                    <h2>四天三晚，<br>从长白山到延吉。</h2>
+                </div>
+                <div class="day-grid">
+                    <article class="day-card reveal">
+                        <img class="day-bg" src="assets/bg/bg-02-tianchi-clouds.webp" alt="长白山天池雪山全景" loading="lazy" width="2560" height="1920">
+                        <div class="day-content">
+                            <div class="day-top"><span class="day-tag">DAY 01</span><span class="day-date">12月11日 · 周五</span></div>
+                            <h3>上海 → 延吉 → 二道白河</h3>
+                            <p class="day-places">浦东 T1 集合 · DEMO01 飞延吉 · 入住金水鹤温泉酒店 · 夜游恩都里 · 火山温泉</p>
+                            <p class="day-meta">🏨 金水鹤温泉国际酒店 · 🍽 早 / 午 / 晚自理</p>
+                        </div>
+                    </article>
+                    <article class="day-card reveal">
+                        <img class="day-bg" src="assets/bg/bg-01-tianchi-snow.webp" alt="长白山天池雪峰" loading="lazy" width="2560" height="1920">
+                        <div class="day-content">
+                            <div class="day-top"><span class="day-tag">DAY 02</span><span class="day-date">12月12日 · 周六</span></div>
+                            <h3>雾凇漂流 → 长白山北景区 → 云顶市集</h3>
+                            <p class="day-places">雾凇漂流 · 天池 · 长白瀑布 · 绿渊潭 · 小天池 · 云顶市集 · 酒店温泉二刷</p>
+                            <p class="day-meta">🏨 金水鹤温泉国际酒店 · 🍽 早酒店 / 午晚自理</p>
+                        </div>
+                    </article>
+                    <article class="day-card reveal">
+                        <img class="day-bg" src="assets/bg/bg-04-tianchi-blue-snow.webp" alt="雪后的长白山天池与雪岭" loading="lazy" width="2560" height="1920">
+                        <div class="day-content">
+                            <div class="day-top"><span class="day-tag">DAY 03</span><span class="day-date">12月13日 · 周日</span></div>
+                            <h3>驯鹿园 → 雪岭林海雪原 → 延吉</h3>
+                            <p class="day-places">雪绒花驯鹿园 · 雪岭木栈道穿行 · 雪地摩托 / 马拉爬犁（自费）· 延边大学弹幕墙 · 银浦洗浴（自费）</p>
+                            <p class="day-meta">🏨 延吉星程酒店 · 🍽 早酒店 / 午团餐 / 晚自理</p>
+                        </div>
+                    </article>
+                    <article class="day-card reveal">
+                        <img class="day-bg" src="assets/bg/bg-03-tianchi-winter.webp" alt="冰封的天池雪湖全景" loading="lazy" width="3200" height="818">
+                        <div class="day-content">
+                            <div class="day-top"><span class="day-tag">DAY 04</span><span class="day-date">12月14日 · 周一</span></div>
+                            <h3>延吉 → 上海浦东 T1</h3>
+                            <p class="day-places">水上市场早市 · 中国朝鲜族民俗村 · 弹幕墙打卡 · 劳顶笨咖啡 · 西市场手信 · DEMO02 回程</p>
+                            <p class="day-meta">🏨 当晚到家 · 🍽 早酒店 / 午晚自理</p>
+                        </div>
+                    </article>
+                </div>
+                <div class="section-foot reveal">
+                    <a class="pill-btn pill-btn--sm" href="map.html">打开 4 日互动地图 <span aria-hidden="true">↘</span></a>
+                    <p>真实高德地图 · 20 个地点标记 · 每日驾车路线与航班弧线</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分钟级时间线：四天逐小时安排一张图看清 -->
+        <section class="section" id="timeline" aria-label="四天逐小时时间线">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <span class="eyebrow">分钟级时间线</span>
+                    <h2>四天逐小时安排，<br>一张图全看清。</h2>
+                    <p>从 Day 1 凌晨 04:30 集合到返程日深夜抵沪，每天按小时排布：航班、车程、景点、用餐、温泉与自由活动时间块一目了然，集合时刻、酒店早餐与温泉开放时段都标在图上。时刻为估算，请按实际情况调整；点击图片可打开交互版时间线（可放大、按天查看）。</p>
+                </div>
+                <a class="reveal" href="timeline.html" target="_blank" rel="noopener" title="打开交互版四天时间线（新标签）" style="display:block;">
+                    <img src="assets/timeline-poster.png" alt="长白山延吉四天逐小时时间线：按天分四列，时间块按分钟等比排布，含航班、车程、景点、用餐、温泉与住宿" width="1680" height="1880" loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px;border:1px solid rgba(154,220,255,.28);box-shadow:0 24px 70px rgba(0,0,0,.45);background:#fff;">
+                </a>
+                <div class="section-foot reveal">
+                    <a class="pill-btn pill-btn--sm" href="timeline.html" target="_blank" rel="noopener">📅 打开交互版时间线 <span aria-hidden="true">↗</span></a>
+                    <a class="pill-btn pill-btn--sm" href="assets/timeline.pdf" download="长白山延吉4日时间线-超详细版.pdf">📥 下载超详细 PDF</a>
+                    <p>上图可长按 / 右键保存发群里；交互版可放大、按天查看；PDF 版适合离线看和打印。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 雪景相册 -->
+        <section class="section gallery" id="gallery">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <span class="eyebrow">雪景相册</span>
+                    <h2>白色长白，<br>每一眼都是屏保。</h2>
+                </div>
+                <div class="gallery-grid">
+                    <figure class="gallery-item reveal">
+                        <img src="assets/bg/bg-01-tianchi-snow.webp" alt="长白山天池雪峰与云海" loading="lazy" width="2560" height="1920">
+                        <figcaption>天池 · 雪峰</figcaption>
+                    </figure>
+                    <figure class="gallery-item reveal">
+                        <img src="assets/bg/bg-02-tianchi-clouds.webp" alt="天池雪山全景" loading="lazy" width="2560" height="1920">
+                        <figcaption>天池 · 雪山全景</figcaption>
+                    </figure>
+                    <figure class="gallery-item reveal">
+                        <img src="assets/bg/bg-03-tianchi-winter.webp" alt="冰封的天池雪湖全景" loading="lazy" width="3200" height="818">
+                        <figcaption>天池 · 冰湖雪岸</figcaption>
+                    </figure>
+                    <figure class="gallery-item reveal">
+                        <img src="assets/bg/bg-04-tianchi-blue-snow.webp" alt="雪后的长白山天池与雪岭" loading="lazy" width="2560" height="1920">
+                        <figcaption>天池 · 雪岭蓝湖</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- 出行贴士 -->
+        <section class="section tips" id="tips">
+            <div class="wrap tips-grid">
+                <div class="section-head reveal">
+                    <span class="eyebrow">出行贴士</span>
+                    <h2>去零下二十度，<br>把温暖准备好。</h2>
+                </div>
+                <ul class="tip-cards reveal">
+                    <li><span aria-hidden="true">🧥</span><span>保暖：羽绒厚外套 + 保暖打底衣 + 防滑旅游雪地鞋 + 保温杯 + 雨具 + 太阳镜；每人赠送 10 片暖宝宝。</span></li>
+                    <li><span aria-hidden="true">♨️</span><span>温泉：金水鹤酒店室内温泉 + 泳池 18:30–20:00，占床赠送一次，请自备泳装，不泡不退。</span></li>
+                    <li><span aria-hidden="true">🏔️</span><span>天池：能否看到取决于当日天气，恶劣天气关闭天池会退还到站车 80 元。</span></li>
+                    <li><span aria-hidden="true">✈️</span><span>航班：DEMO01 浦东 T1 08:15 → 延吉 11:00；DEMO02 延吉 19:50 → 浦东 T1 23:00。</span></li>
+                    <li><span aria-hidden="true">🛂</span><span>集合：12 月 11 日 06:15 上海浦东机场 T1 航站楼 出发层，值机柜台 待定。</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 底部 CTA -->
+        <section class="cta-band">
+            <div class="wrap cta-inner reveal">
+                <div>
+                    <span class="eyebrow">互动地图</span>
+                    <h2>打开地图，<br>看每一天怎么走。</h2>
+                </div>
+                <a class="pill-btn" href="map.html">打开 4 日行程地图 <span aria-hidden="true">↘</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <span>© 2026 CBMountain</span>
+            <span>冬日旅行示例 · 仅供参考</span>
+            <span>雪景图片：Wikimedia Commons · CC BY-SA / CC BY</span>
+        </div>
+    </footer>
+
+    <script src="track.js?v=20261217h"></script>
+    <script src="landing.js?v=20261217d"></script>
+</body>
+</html>
