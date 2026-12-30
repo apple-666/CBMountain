@@ -8,3 +8,5 @@ node_modules/
 data/
 AGENTS.md
 CLAUDE.md
+
+/dist/

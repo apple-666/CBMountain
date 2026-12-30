@@ -1,0 +1,74 @@
+{
+  "snow.webp": {
+    "file": "../site/assets/bg/bg-01-tianchi-snow.webp",
+    "by": "Yumeto",
+    "license": "by-sa/4.0",
+    "work": "20230604_Side_of_the_Tian_Chi,_Changbai_Mountains.jpg"
+  },
+  "clouds.webp": {
+    "file": "../site/assets/bg/bg-02-tianchi-clouds.webp",
+    "by": "Yumeto",
+    "license": "by-sa/4.0",
+    "work": "20230604_Tian_Chi,_Changbai_Shan.jpg"
+  },
+  "winter.webp": {
+    "file": "../site/assets/bg/bg-03-tianchi-winter.webp",
+    "by": "Sinopitt",
+    "license": "by-sa/3.0",
+    "work": "Tianchi_Lake_Panorama.jpg"
+  },
+  "blue.webp": {
+    "file": "../site/assets/bg/bg-04-tianchi-blue-snow.webp",
+    "by": "Wang65",
+    "license": "by-sa/3.0",
+    "work": "Tianchi_Changbai.JPG"
+  },
+  "lijiang.jpg": {
+    "file": "photos/lijiang.jpg",
+    "by": "Miltos Gikas",
+    "license": "by/2.0",
+    "work": "Black_Dragon_黑龙潭_(5496141333).jpg"
+  },
+  "shuanglang.jpg": {
+    "file": "photos/shuanglang.jpg",
+    "by": "Zhouqiyang",
+    "license": "zero/1.0",
+    "work": "大理双廊-2489796.jpg"
+  },
+  "erhai.jpg": {
+    "file": "photos/erhai.jpg",
+    "by": "GeorgeFH",
+    "license": "zero/1.0",
+    "work": "Erhai_Lake_in_January_2023.jpg"
+  },
+  "dali.jpg": {
+    "file": "photos/dali.jpg",
+    "by": "chensiyuan",
+    "license": "by-sa/4.0",
+    "work": "1_dali_old_town_yunnan_2012b.jpg"
+  },
+  "yasaka.jpg": {
+    "file": "photos/yasaka.jpg",
+    "by": "Basile Morin",
+    "license": "by-sa/4.0",
+    "work": "Yasaka-dori_early_morning_with_street_lanterns_and_the_Tower_of_Yasaka_(Hokan-ji_Temple),_Kyoto,_Japan.jpg"
+  },
+  "kiyomizu.jpg": {
+    "file": "photos/kiyomizu.jpg",
+    "by": "Martin Falbisoner",
+    "license": "by-sa/4.0",
+    "work": "Kiyomizu-dera,_Kyoto,_November_2016_-02.jpg"
+  },
+  "gion.jpg": {
+    "file": "photos/gion.jpg",
+    "by": "MichaelMaggs",
+    "license": "by-sa/2.5",
+    "work": "Shirakara_Canal,_Gion,_Kyoto.jpg"
+  },
+  "arashiyama.jpg": {
+    "file": "photos/arashiyama.jpg",
+    "by": "lumoplank",
+    "license": "zero/1.0",
+    "work": "Arashiyama,_Part_II_-_Arashiyama7534.jpg"
+  }
+}

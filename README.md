@@ -1,71 +1,86 @@
-# 长白山秘境 · 延吉四日游
+# TripCanvas
 
-从二道白河的雾凇漂流，到延吉街头的夜市。用四天时间线、互动地图和雪景相册，记录一段东北冬日旅程。
+**把旅行计划变成一个能离线打开的网站。** Build a shareable trip website from your itinerary. No account, API key or backend required.
 
-![长白山秘境首页，天池群峰与行程入口](docs/home.jpg)
+[在线制作](https://apple-666.github.io/CBMountain/#zh) · [Live demo](https://apple-666.github.io/CBMountain/#en) · [下载离线编辑器](https://github.com/apple-666/CBMountain/releases/latest/download/TripCanvas.html) · [English](#english)
 
-## 四天怎么走
+[![TripCanvas 在手机和桌面展示长白山、京都行程](docs/tc-tripcanvas.jpg)](https://apple-666.github.io/CBMountain/)
 
-| 第一天 · 抵达 | 第二天 · 北坡 | 第三天 · 雪岭 | 第四天 · 延吉 |
-| --- | --- | --- | --- |
-| 浦东出发，夜游二道白河 | 雾凇漂流、天池、长白瀑布 | 驯鹿园、雪岭林海、转往延吉 | 民俗村、市区漫步、返程 |
+[![Release](https://img.shields.io/github/v/release/apple-666/CBMountain?color=155d5b)](https://github.com/apple-666/CBMountain/releases)
+[![License](https://img.shields.io/badge/code-MIT-155d5b)](LICENSE)
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/apple-666/CBMountain)
 
-![四日行程卡片](docs/itinerary.jpg)
+## 给同行的人发一份能直接看的行程
 
-### 在地图上查看第二天的路线
+1. 打开[在线编辑器](https://apple-666.github.io/CBMountain/#zh)，选「切换旅行」体验长白山四日、云南三日或京都两日。点「编辑行程」修改示例，或点「制作我的旅行」从空白开始。
+2. 设置日期和每日站点。可在地图上点选位置，上传照片并选一张做封面。结束时间早于开始时间表示跨午夜。
+3. 选「保存并预览」→「导出」。**HTML** 发给同行的人，用浏览器直接打开。**JSON** 留给自己继续编辑。需要纸质版时，选择「打印行程」。
 
-按天切换景点，查看沿途停靠点和驾车路线。侧栏可单独查找酒店、机场和周边滑雪场。
-
-![高德地图上的第二天游览路线与地点标记](docs/map.jpg)
-
-### 同一刻，四天分别在做什么
-
-四列共用一条时间轴。每小时占 54 像素，短暂停留和长途车程按分钟等比显示，跨午夜的行程标注次日。
-
-![四天并排的行程时间线](docs/timeline.jpg)
-
-### 手机上查看当天安排
-
-<p align="center">
-  <img src="docs/mobile.jpg" width="38%" alt="移动端首页">
-  <img src="docs/mobile-timeline.jpg" width="38%" alt="移动端第二天时间线">
-</p>
-
-### 天池的四个视角
-
-![雪峰、云海、冰湖和雪岭相册](docs/gallery.jpg)
+| 在浏览器里制作 | 站点与路线联动 |
+| --- | --- |
+| ![编辑旅行信息、照片和日期](docs/tc-editor.jpg) | ![长白山北坡的日程与路线](docs/tc-route.jpg) |
 
 <details>
-<summary>查看统计后台截图（模拟数据）</summary>
+<summary>查看云南、京都和手机端截图</summary>
 
-![模拟浏览量、点赞与渠道统计](docs/admin.jpg)
+![大理到丽江](docs/tc-yunnan.jpg)
+![京都慢行](docs/tc-kyoto.jpg)
+<img src="docs/tc-mobile.jpg" width="300" alt="手机端行程">
 
 </details>
 
-## 本地预览
+## 从 AI 对话导入
 
-需要 Python 3。进入仓库根目录后运行以下命令，在浏览器中打开 localhost 的 8082 端口。
+点「AI 导入」复制提示词，把它和旅行计划交给你使用的 AI。粘贴返回的 JSON，检查日期、地点和时间后保存。也可以直接粘贴下面的示例。应用自身不调用模型。
 
-```sh
-python -m http.server 8082 --bind localhost --directory site
+```json
+{
+  "title": "海边一日",
+  "region": "青岛",
+  "date": "2027-05-08",
+  "intro": "沿着海岸慢慢走。",
+  "days": [{
+    "title": "栈桥的早晨",
+    "stops": [
+      {"time": "09:00", "end": "10:00", "name": "栈桥", "lat": 36.06, "lng": 120.32, "note": "桥头集合"},
+      {"time": "11:30", "name": "午餐"}
+    ]
+  }]
+}
 ```
 
-- 首页、相册、时间线和打印版可直接查看。示例日期、人数和航班均为演示数据。
-- 地图需要自己的高德 Web 端 JS API 配置。将 `site/config.example.js` 复制为 `site/config.js`，填写 Key 和安全密钥，配置本地访问白名单后打开 `map.html`。请勿提交配置文件。截图使用已配置的地图，仓库不附带预计算路线。
-- 统计默认关闭，点赞只在当前页面演示。可选的 PHP 8 和 MySQL 接口源码见 `backend/api.php`，需自行准备数据库及服务端配置。启用前请明确告知访客采集范围并取得同意。
+支持 1–60 天，每天 1–40 站，最多 12 张照片。请按时间排序，时刻使用 `HH:MM`。经纬度可一起省略。行程、时间及坐标仅作示范，图中连线表示先后次序，不提供道路导航。
 
-## 修改行程
+**数据放在哪里？** 浏览器只保留最近一次保存的草稿，从「切换旅行」恢复或删除。切换设备或清除浏览器数据前先备份 JSON。分享 HTML 和 JSON 前请检查照片及行程中的私人信息。直接转发演示网址只会打开示例。
 
-| 文件 | 用途 |
-| --- | --- |
-| `site/index.html` | 首页文案、四日卡片和相册 |
-| `site/data.js` | 地点、每日路线、行程与提示 |
-| `site/timeline.html` | 交互时间线及分日锚点 |
-| `draft/长白山延吉4日时间线.html` | 单页打印稿 |
-| `scripts/precompute.js` | 用本机 Chrome 和自备地图配置生成路线缓存 |
+**离线能做什么？** 从 [Releases](https://github.com/apple-666/CBMountain/releases) 下载 `TripCanvas.html`，用现代桌面浏览器打开即可编辑。地图选点和街道底图只在在线版提供，主动启用时会向 [OpenStreetMap](https://www.openstreetmap.org/copyright) 请求地图瓦片。导出页面内嵌图片和路线示意，不需要联网查看。
 
-修改两份时间线中的 `DAYS` 后，运行 `node draft/_check.js` 校验打印稿的时间范围、重叠和类别。重新导出打印稿时，同步更新 `site/assets/` 下的时间线 PDF 和海报。
+## English
 
-## 许可与署名
+Try the [English editor](https://apple-666.github.io/CBMountain/#en) or download [the portable editor](https://github.com/apple-666/CBMountain/releases/latest/download/TripCanvas.html). Choose **Explore trips** for Changbai, Yunnan or Kyoto. Edit a sample, start a blank trip, or use **AI import** to copy a prompt and paste structured JSON from your own AI tool. No model calls are made by TripCanvas.
 
-原创代码采用 [MIT 许可证](LICENSE)。雪景照片及截图中的对应影像保留各自的 CC BY-SA 许可，作者、原图和许可见[图片来源](site/assets/bg/CREDITS.md)。地图截图保留高德地图署名，第三方地图内容不在代码许可范围内。
+- Add dated stops, notes and photos. Use **Pick on map** online, or enter latitude and longitude together. Lines show the order of stops, not driving directions.
+- **Save & preview** keeps one local draft in this browser. Open **Explore trips** to resume it. Switching languages translates controls and examples. Your writing stays as entered.
+- Export **HTML** for a self-contained viewer, **JSON** for editing, or print to PDF. The files contain your photos and trip details. Check them before sharing. The demo URL does not contain your draft.
+- Street tiles are opt-in and requested from OpenStreetMap on the web. The offline editor and exported file show a coordinate sketch without fetching tiles.
+
+## 本地开发与部署 / Development
+
+Node.js 20+ 构建，无需安装 npm 依赖。仓库内含 Leaflet 1.9.4。构建仅使用公开编辑器源码与示例图片。
+
+```sh
+node studio/build.mjs
+python -m http.server 8082 --bind 127.0.0.1 --directory dist
+```
+
+Open [localhost](http://127.0.0.1:8082). Run `python studio/test.py` with Python Playwright and Google Chrome installed. The browser tests start their own loopback server.
+
+- [编辑器与数据校验](studio/editor.js) · [网页、时间线和地图](studio/reader.js) · [双语示例](studio/samples.js)
+- [一键部署编辑器到 Netlify](https://app.netlify.com/start/deploy?repository=https://github.com/apple-666/CBMountain) · Or host `dist/index.html` and `dist/photos/` together on any static host.
+- 只发布一段旅行时，将导出的 HTML 改名为 `index.html` 并单独上传。Please only publish information you intend to make public.
+
+## 项目来源与许可 / Credits
+
+TripCanvas 从[长白山四日游原版](https://apple-666.github.io/CBMountain/classic.html)演变而来。[原版文档](docs/classic.md)介绍保留在 `site/` 的长白山专题及可选后端。新版编辑器不调用该后端。
+
+[原创代码 MIT](LICENSE) · [Leaflet BSD-2-Clause](studio/vendor/Leaflet-LICENSE.txt) · [示例摄影与截图许可](studio/photos/CREDITS.md)。照片和地图内容不包含在 MIT 许可内。Photos retain their own licenses.
