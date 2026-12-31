@@ -6,7 +6,11 @@ Build a self-contained trip website with daily AMap routes and a printable timel
 
 [在线制作](https://apple-666.github.io/CBMountain/#zh) · [Live demo](https://apple-666.github.io/CBMountain/#en) · [下载离线编辑器](https://github.com/apple-666/CBMountain/releases/latest/download/TripCanvas.html) · [English](#english)
 
-[![TripCanvas 在手机和桌面展示长白山、京都行程](docs/tc-tripcanvas.jpg)](https://apple-666.github.io/CBMountain/)
+[![长白山四日游第 3 天，从驯鹿园到雪岭的高德路线与行程](docs/tc-day3.jpg)](https://apple-666.github.io/CBMountain/?day=3#journey)
+
+**试试这条路线**　[打开第 3 天](https://apple-666.github.io/CBMountain/?day=3#journey)，点「雪岭景区」看从驯鹿园出发的路。再打开「详细时间线」，四天的行程可以并排对照。
+
+如果你想留到下次出发时用，可以点 **Star** 收藏。做行程时卡在哪一步？欢迎[告诉我](https://github.com/apple-666/CBMountain/issues/new)。
 
 [![Release](https://img.shields.io/github/v/release/apple-666/CBMountain?color=155d5b)](https://github.com/apple-666/CBMountain/releases)
 [![License](https://img.shields.io/badge/code-MIT-155d5b)](LICENSE)
@@ -20,7 +24,7 @@ Build a self-contained trip website with daily AMap routes and a printable timel
 
 ## 试一试长白山四日游
 
-- **高德每日路线**　[直接看第 3 天的驯鹿园和雪岭](https://apple-666.github.io/CBMountain/?day=3#journey)。点日程或地图下方的站名，查看相邻两站之间的驾车路线。选「放大地图」查看细节，下拉框可切回全天路线。第 1 天和第 4 天的航班单独列出。
+- **高德每日路线**　点日程或地图下方的站名，查看相邻两站之间的驾车路线。选「放大地图」查看细节，下拉框可切回全天路线。第 1 天和第 4 天的航班单独列出。
 - **详细时间线**　四天共 75 项活动，按实际时长排列，11 种颜色区分类别，虚线表示自选。点活动看备注，点「当日路线」回到对应日期。手机可横滑切换日期，桌面可把四天并排打印到一张 A3 纸上。
 
 [![四天并排的详细时间线，含住宿、餐饮和活动备注](docs/tc-timeline.jpg)](https://apple-666.github.io/CBMountain/#zh)
