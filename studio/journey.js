@@ -154,7 +154,17 @@ function routesFor(stops) {
 }
 function routeUI(t,showSketch) {
   const frame=q('#amapArea'),button=q('#amap'),sketch=q('#sketch'),switcher=q('#leg');
-  let enabled=false,paths=[];
+  let enabled=false,paths=[],stops=[],onSelect;
+  const expand=q('#expandRoute');
+  function resize(large){
+    frame.close();
+    expand.innerHTML=large?icon('close')+t('收起地图','Close large map'):icon('expand')+t('放大地图','Expand map');
+    if(large)frame.showModal();
+    else frame.open=true;
+    expand.focus({preventScroll:true});
+  }
+  expand.onclick=()=>resize(!frame.matches(':modal'));
+  frame.oncancel=e=>{e.preventDefault();resize(false)};
   function load(){
     const pts=paths[Number(switcher.value)];
     const link=amapLink(pts);
@@ -171,13 +181,15 @@ function routeUI(t,showSketch) {
     enabled=on&&paths.length>0;
     button.setAttribute('aria-pressed',String(enabled));
     sketch.setAttribute('aria-pressed',String(!enabled));
-    frame.hidden=!enabled;
+    frame.open=enabled;
     q('#sketchArea').hidden=enabled;
     if(enabled)load();
     else q('#embed').replaceChildren();
 
   }
-  function update(stops,openRoute){
+  function update(points,openRoute,select){
+    stops=points;
+    onSelect=select;
     const {segments,flights}=routesFor(stops);
     const name=s=>s.place||s.name;
     const title=s=>s.map(name).join(' → ');
@@ -195,10 +207,30 @@ function routeUI(t,showSketch) {
         paths.push(leg);
       });
     }
-    view(openRoute??enabled);
+    view((openRoute??enabled)&&navigator.onLine);
   }
-  switcher.onchange=load;
-  button.onclick=()=>view(true);
+  function first(){return stops.indexOf(paths[0][0])}
+  function focus(stop){
+    if(!enabled)return false;
+    let i=paths.findIndex(p=>p.length===2&&p[1]===stop);
+    if(i<0)i=paths.findIndex(p=>p.length===2&&p[0]===stop);
+    if(i<0)return false;
+    if(switcher.selectedIndex!==i){switcher.selectedIndex=i;load()}
+    return true;
+  }
+  switcher.onchange=()=>{
+    load();
+    const path=paths[switcher.selectedIndex];
+    onSelect(stops.indexOf(path.length===2?path[1]:path[0]));
+  };
+  function show(){
+    if(!enabled||switcher.selectedIndex!==0){
+      switcher.selectedIndex=0;
+      view(true);
+    }
+    if(enabled)onSelect(first());
+  }
+  button.onclick=show;
   sketch.onclick=showSketch;
-  return {update,show:()=>view(true)};
+  return {update,show,focus,first};
 }

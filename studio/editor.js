@@ -392,6 +392,7 @@ function editTrip(input) {
 function paint(){
   dialog.close();
   readTrip(current,en,{
+    autoMap:example===0||example===1,
     language(){en=!en;if(example!==null)current=samples(en)[example];paint()},
     templates:choose,edit:()=>editTrip(current),create:()=>editTrip(blankTrip()),
     importTrip:imports,download:downloads

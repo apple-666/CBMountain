@@ -29,7 +29,23 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as temp:
         page.screenshot(path=out/(name+'.jpg'),type='jpeg',quality=90)
     def fit():
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-    page.goto(url,wait_until='networkidle')
+    page.route('https://www.amap.com/**',lambda route:route.fulfill(body='<p>AMap test</p>',content_type='text/html'))
+    page.goto(url+'#journey',wait_until='networkidle')
+    assert page.locator('#amapFrame').is_visible(), 'Opening the public itinerary must show road directions'
+    assert not page.locator('#sketchArea').is_visible()
+    page.goto(url+'?day=3#journey',wait_until='networkidle')
+    assert page.locator('[data-day="2"]').get_attribute('aria-pressed')=='true'
+    assert '驯鹿园' in page.locator('#routeStops').inner_text()
+    click('[data-stop="1"]')
+    assert '驯鹿园' in page.locator('#leg option:checked').inner_text()
+    assert page.locator('#leg').input_value()=='1'
+    click('#expandRoute')
+    assert page.locator('#amapArea:modal').is_visible()
+    assert page.locator('#amapFrame').bounding_box()['width']>1200
+    page.keyboard.press('Escape')
+    assert page.locator('#amapFrame').is_visible() and page.locator('#leg').input_value()=='1'
+    click('[data-day="0"]')
+    page.evaluate('scrollTo(0,0)')
     shot('desktop')
     assert not errors
     assert page.locator('h1').inner_text()=='长白山与延吉'
@@ -41,6 +57,9 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as temp:
     shot('mobile')
     click('#lang')
     fit()
+    for width in (320,360,375,390):
+        page.set_viewport_size({'width':width,'height':844})
+        assert page.locator('#sketch').bounding_box()['x']+page.locator('#sketch').bounding_box()['width']<=page.locator('#expandRoute').bounding_box()['x'],width
     click('#lang')
     fit()
     def overflow():
@@ -60,7 +79,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as temp:
         new.goto(path.as_uri(),wait_until='networkidle')
         assert new.locator('h1').count(), (new.url,new.title(),new.locator('body').inner_text()[:120],errors)
         assert new.locator('h1').inner_text()==title
-        assert not new.locator('#edit,#templates,#download').count()
+        assert not new.locator('#edit,#templates,#download,#amapFrame').count()
         new.eval_on_selector_all("img[src]","els=>Promise.all(els.map(i=>{i.loading='eager';return i.decode()}))")
         assert new.locator('#cover').evaluate('i=>i.naturalWidth>0')
         new.locator('#timelineOpen').click()
@@ -70,7 +89,10 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as temp:
         new.close()
 
     assert page.locator('#timelineOpen').count()==1, 'Missing detailed timeline'
-    page.route('https://www.amap.com/**',lambda route:route.abort())
+    click('#expandRoute')
+    fit()
+    click('#expandRoute')
+    assert page.locator('#amapFrame').is_visible()
     click('#timelineOpen')
     assert page.locator('#timeline[open] .block').count()==75
     assert page.locator('#timeline .lane').count()==4
@@ -119,6 +141,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as temp:
     click('[data-day="3"]')
     assert '延吉' in route_query()['to'][0] and '浦东' not in str(route_query())
     click('#sketch')
+    assert page.locator('#map .dot .pinLabel:visible').count()>=2, 'Offline sketch needs place names'
     assert page.eval_on_selector_all('#map .dot',"""els=>els.length===9 && els.every(e=>{
         const r=e.getBoundingClientRect(), box=document.querySelector('#map').getBoundingClientRect();
         return r.x>=box.x && r.right<=box.right && r.y>=box.y && r.bottom<=box.bottom
@@ -137,6 +160,12 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as temp:
     click('#map .dot:first-child')
     assert '酒店' in page.locator('#selection').inner_text()
     assert page.locator('#map .dot').count()==11
+    assert page.locator('#map .chosen .pinLabel').is_visible()
+    assert page.eval_on_selector_all('#map .dot, #map .pinLabel:not([hidden])',"""els=>{
+        const boxes=els.map(e=>e.getBoundingClientRect()), m=document.querySelector('#map').getBoundingClientRect();
+        return boxes.every((a,i)=>a.left>=m.left && a.right<=m.right && a.top>=m.top && a.bottom<=m.bottom &&
+            boxes.slice(i+1).every(b=>b.left>=a.right||b.right<=a.left||b.top>=a.bottom||b.bottom<=a.top))
+    }""")
     centers=page.eval_on_selector_all('#map .dot','els=>els.map(m=>[m.getBoundingClientRect().x,m.getBoundingClientRect().y])')
     import math
     assert min(math.dist(a,b) for i,a in enumerate(centers) for b in centers[i+1:])>=32
@@ -158,6 +187,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as temp:
         click(f'[data-template="{i}"]')
         assert page.locator('.dayTabs button').count()==n
         assert page.locator('html').get_attribute('lang')=='en'
+        assert page.locator('#amapFrame').is_visible()==(i!=2)
         fit()
     print('PASS templates, languages, gallery, stop/map sync, mobile editor')
     page.set_viewport_size({'width':1280,'height':820})
@@ -177,6 +207,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as temp:
         shot('cover'+str(i))
     click('[data-day="1"]')
     page.locator('#journey').evaluate('e=>e.scrollIntoView()')
+    click('#sketch')
     shot('route')
     exported(download('html'),'长白山与延吉')
     backup=download('json')
@@ -205,6 +236,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as temp:
     click('#save')
     page.wait_for_selector('#panel',state='hidden')
     click('#timelineOpen')
+    assert not page.locator('#amapFrame').count()
     assert '整理行装' in page.locator('#detail').inner_text()
     click('#tlClose')
     assert json.loads(download('json').read_text(encoding='utf8'))['days'][0]['stops'][0]['name']=='整理行装'
@@ -251,6 +283,8 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as temp:
     print('PASS validation, AI JSON, local image, custom trip, midnight, offline, restore and print')
     page.goto((root/'dist/TripCanvas.html').as_uri(),wait_until='networkidle')
     assert page.locator('#edit').is_visible()
+    assert not page.locator('#amapFrame').count()
+    assert '延吉' in page.locator('#routeStops').inner_text()
     for width in (320,375,640,768,1024,1440):
         page.set_viewport_size({'width':width,'height':860})
         fit()

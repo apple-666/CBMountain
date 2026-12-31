@@ -20,7 +20,7 @@ Build a self-contained trip website with daily AMap routes and a printable timel
 
 ## 试一试长白山四日游
 
-- **高德每日路线**　点封面上的「高德每日路线」，切到第 2 天，查看从酒店出发、途经天池和瀑布再返回酒店的路线。下拉框可单独查看两站之间的路段。第 1 天和第 4 天的航班单独列出。
+- **高德每日路线**　[直接看第 3 天的驯鹿园和雪岭](https://apple-666.github.io/CBMountain/?day=3#journey)。点日程或地图下方的站名，查看相邻两站之间的驾车路线。选「放大地图」查看细节，下拉框可切回全天路线。第 1 天和第 4 天的航班单独列出。
 - **详细时间线**　四天共 75 项活动，按实际时长排列，11 种颜色区分类别，虚线表示自选。点活动看备注，点「当日路线」回到对应日期。手机可横滑切换日期，桌面可把四天并排打印到一张 A3 纸上。
 
 [![四天并排的详细时间线，含住宿、餐饮和活动备注](docs/tc-timeline.jpg)](https://apple-666.github.io/CBMountain/#zh)
@@ -74,14 +74,14 @@ Build a self-contained trip website with daily AMap routes and a printable timel
 
 **离线能做什么？** 从 [Releases](https://github.com/apple-666/CBMountain/releases) 下载 `TripCanvas.html`，用现代桌面浏览器打开即可编辑。地图选点和街道底图只在在线版提供，主动启用时会向 [OpenStreetMap](https://www.openstreetmap.org/copyright) 请求地图瓦片。导出页面内嵌图片、路线示意和详细时间线，可离线查看。示意图连线仅代表先后顺序。
 
-**高德需要联网吗？** 需要。首次打开行程时不会请求高德。启用[高德路线](https://lbs.amap.com/api/uri-api/guide/embedded-map/embedded-route)后，当前路段的地点名与坐标会发送给高德，切换日期时同步更新。打开「高德定位」只传入所选地点。离线编辑器和导出的 HTML 也可以联网使用这些功能。
+**高德需要联网吗？** 需要。在线版的长白山、云南公开示例默认显示[高德驾车路线](https://lbs.amap.com/api/uri-api/guide/embedded-map/embedded-route)。个人行程、离线编辑器和导出网页默认显示带站名的示意图。启用高德后会发送当前路线的地点名称与坐标，切换日期或路段时同步更新。「高德定位」只传入所选地点。
 
 ## English
 
 Try the [English editor](https://apple-666.github.io/CBMountain/#en) or download [the portable editor](https://github.com/apple-666/CBMountain/releases/latest/download/TripCanvas.html). Choose **Explore trips** for Changbai, Yunnan or Kyoto. Edit a sample, start a blank trip, or use **AI import** to copy a prompt and paste structured JSON from your own AI tool. No model calls are made by TripCanvas.
 
 - Add dated stops, notes and photos. Use **Pick on map** online, or enter WGS84 latitude and longitude together. Check sample coordinates before travel.
-- Choose **Daily AMap routes** to see the drive for a day or one leg. Flights are listed separately. Once enabled, AMap receives the relevant stop names and coordinates over the network.
+- The online Changbai and Yunnan examples open with AMap directions. Select a stop for one leg, or choose **Expand map**. Flights appear separately. Personal trips, the portable editor and exported HTML start with a labeled sketch. Enabling AMap sends the relevant stop names and coordinates over the network.
 - Open **Detailed timeline** to compare all 75 activities in the four-day Changbai example. Select a block for details, jump to its day or print the schedule.
 - **Save & preview** keeps one local draft in this browser. Open **Explore trips** to resume it. Switching languages translates controls and examples. Your writing stays as entered.
 - Export **HTML** for a self-contained viewer, **JSON** for editing, or print to PDF. The files contain your photos and trip details. Check them before sharing. The demo URL does not contain your draft.

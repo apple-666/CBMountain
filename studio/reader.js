@@ -3,6 +3,7 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;
 const q=(s,el=document)=>el.querySelector(s);
 const all=(s,el=document)=>[...el.querySelectorAll(s)];
 const icons={
+  expand:'<path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/>',
   pin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1116 0Z"/><circle cx="12" cy="10" r="2.6"/>',
   pen:'<path d="m4 16 13-13 4 4L8 20l-5 1zM14 6l4 4"/>',
   calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/>',
@@ -83,18 +84,21 @@ function readTrip(trip,en,studio=null) {
           <div class="mapSide">
             <div class="mapSwitch">
               ${button('amap',icon('map')+t('高德路线','AMap routes'))}
-              ${button('sketch',t('路线示意','Route sketch'))}
+              ${button('sketch',t('站点示意','Stop order'))}
             </div>
             <p id="flights"></p>
-            <div id="amapArea" hidden>
+            <dialog id="amapArea" aria-label="${t('当日高德路线','AMap day route')}">
+              <div class="mapTitle"><strong id="routeTitle"></strong>
+              ${button('expandRoute',icon('expand')+t('放大地图','Expand map'))}</div>
               <div class="legBar"><select id="leg" aria-label="${t('选择路段','Route segment')}"></select>
               <a id="external" target="_blank" rel="noopener noreferrer">${t('高德打开','Open AMap')} ↗</a></div>
               <div id="embed"></div>
-            </div>
+            </dialog>
             <div id="sketchArea">
             <div class="mapHead"><span>${icon('map')} ${t('站点顺序','Stop order')}</span>${button('tiles',t('加载街道底图','Load street map'))}</div>
             <div id="map"></div>
             <small id="hint"></small></div>
+            <nav id="routeStops" aria-label="${t('按站点查看路线','Route by stop')}"></nav>
             <div id="selection"></div>
             <small id="mapNotice"></small>
           </div>
@@ -146,6 +150,31 @@ function readTrip(trip,en,studio=null) {
   group=L.layerGroup().addTo(map);
   const leaders=L.layerGroup().addTo(map);
   map.on('zoomend',()=>arrange?.());
+  map.on('moveend',placeLabels);
+  function placeLabels(){
+    if(!markers||!mapEl.clientWidth)return;
+    const bounds=mapEl.getBoundingClientRect();
+    const pins=markers.filter(Boolean).map(m=>m.getElement()).filter(Boolean);
+    const boxes=pins.map(pin=>pin.getBoundingClientRect());
+    const labels=pins.map((pin,i)=>({el:q('.pinLabel',pin),box:boxes[i],chosen:pin.classList.contains('chosen')}));
+    for(const {el} of labels)el.hidden=false;
+    for(const {el,box,chosen} of labels.sort((a,b)=>b.chosen-a.chosen)){
+      const w=el.offsetWidth,h=el.offsetHeight,x=box.x+box.width/2,y=box.y+box.height/2;
+      const offsets=[[-w/2,-22-h],[-w/2,22],[22,-h/2],[-22-w,-h/2],
+        [0,-22-h],[-w,-22-h],[0,22],[-w,22]];
+      const free=offsets.find(([dx,dy])=>{
+        const left=x+dx,top=y+dy,right=left+w,bottom=top+h;
+        return left>=bounds.left+4&&right<=bounds.right-4&&top>=bounds.top+4&&bottom<=bounds.bottom-18&&
+          !(left<bounds.left+50&&top<bounds.top+88)&&
+          boxes.every(r=>left>=r.right+2||right<=r.left-2||top>=r.bottom+2||bottom<=r.top-2);
+      });
+      if(!free){el.hidden=true;continue}
+      const [dx,dy]=free;
+      el.style.transform=`translate(${dx}px,${dy}px)`;
+      el.classList.toggle('active',chosen);
+      boxes.push({left:x+dx,top:y+dy,right:x+dx+w,bottom:y+dy+h});
+    }
+  }
   const observer=new ResizeObserver(()=>map.invalidateSize());
   observer.observe(mapEl);
   map.on('unload',()=>observer.disconnect());
@@ -166,7 +195,12 @@ function readTrip(trip,en,studio=null) {
     currentDay=index;
     const day=days[index];
     const stops=dailyStops(day);
-    routes.update(stops,openRoute);
+    q('#routeTitle').textContent=label(index)+' · '+day.title;
+    routes.update(stops,openRoute,i=>select(i,false));
+    const rail=q('#routeStops');
+    rail.innerHTML=stops.map((s,i)=>s.lat==null?'':`<button data-pin="${i}"><span>${i+1}</span>${esc(s.place||s.name)}</button>`).join('');
+    rail.hidden=!rail.childElementCount;
+    all('[data-pin]',rail).forEach(b=>b.onclick=()=>select(+b.dataset.pin,true));
     const mainland=stops.some(s=>s.lat!=null&&s.lng>=73&&s.lng<=135&&s.lat>=18&&s.lat<=54&&s.lng<=(s.lat<38?123:135));
     q('#dailyRoute').innerHTML=icon('map')+(mainland&&!q('#amap').disabled?t('高德每日路线','Daily AMap routes'):t('查看每日路线','Daily routes'));
     q('#dailyRoute').onclick=()=>{
@@ -193,7 +227,13 @@ function readTrip(trip,en,studio=null) {
       const s=stops[i];
 
       all('[data-stop]').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+      all('[data-pin]',rail).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.pin===i)));
+      const pin=q('[aria-pressed=true]',rail);
+      if(pin)rail.scrollLeft=pin.offsetLeft-(rail.clientWidth-pin.offsetWidth)/2;
+      if(pan&&routes.focus(s)&&matchMedia('(max-width:820px)').matches)
+        q('#amapArea').scrollIntoView({block:'nearest'});
       markers.forEach((m,k)=>{m.getElement().classList.toggle('chosen',k===i);m.setZIndexOffset(k===i?1000:0)});
+      placeLabels();
       if(pan&&markers[i])map.panInside(markers[i].getLatLng(),{padding:[32,32],animate:false});
       const link=coords[i]?`https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lng}#map=15/${s.lat}/${s.lng}`:`https://www.openstreetmap.org/search?query=${encodeURIComponent(s.name)}`;
       const url=coords[i]&&mainland?`https://uri.amap.com/marker?position=${s.lng},${s.lat}&coordinate=wgs84&name=${amapName(s)}&src=TripCanvas`:link;
@@ -201,10 +241,10 @@ function readTrip(trip,en,studio=null) {
     }
     // Fit and lay out Leaflet markers only when the sketch has a visible size.
     all('[data-stop]').forEach((b,i)=>b.onclick=()=>select(i,true));
-    if(q('#sketchArea').hidden){select(0,false);return}
+    if(q('#sketchArea').hidden){select(routes.first(),false);return}
     coords.forEach((pos,i)=>{
       if(!pos)return;
-      const mark=L.marker(pos,{title:stops[i].name,icon:L.divIcon({className:'dot',html:String(i+1),iconSize:[32,32]})});
+      const mark=L.marker(pos,{title:stops[i].name,icon:L.divIcon({className:'dot',html:`${i+1}<span class="pinLabel">${esc(stops[i].place||stops[i].name)}</span>`,iconSize:[32,32]})});
       markers[i]=mark.addTo(group).on('click',()=>select(i,false));
     });
     // Keep close stops separately selectable without changing the actual route.
@@ -215,7 +255,7 @@ function readTrip(trip,en,studio=null) {
       markers.forEach((marker,i)=>{
         const point=map.latLngToContainerPoint(coords[i]);
         let pin=point;
-        const room=p=>occupied.every(other=>other.distanceTo(p)>=38);
+        const room=p=>occupied.every(other=>Math.max(Math.abs(other.x-p.x),Math.abs(other.y-p.y))>=36);
         if(!room(point)){
           for(let r=40;r<=280;r+=40){
             let found=false;
@@ -232,6 +272,7 @@ function readTrip(trip,en,studio=null) {
         marker.setLatLng(location);
         if(pin!==point)L.polyline([coords[i],location],{color:'#274d5f',weight:1.5,interactive:false}).addTo(leaders);
       });
+      placeLabels();
     };
     arrange();
     select(0,false);
@@ -242,5 +283,8 @@ function readTrip(trip,en,studio=null) {
     q('[data-day][aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'});
     q('#journey').scrollIntoView();
   }});
-  dayView(0);
+  const day=Number(new URLSearchParams(location.search).get('day'))-1;
+  const initial=studio?.autoMap&&Number.isInteger(day)&&days[day]?day:0;
+  dayView(initial,!!studio?.autoMap&&!file&&navigator.onLine);
+  if(initial)q('.dayTabs').scrollLeft=q('[data-day][aria-pressed=true]').offsetLeft-24;
 }
