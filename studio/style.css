@@ -58,7 +58,7 @@ h2{font-size:32px;line-height:1.35;letter-spacing:-.035em}
 .dayTabs button,#editTabs button{flex:none;padding:12px 17px;background:var(--fog);color:var(--grey);font-weight:500;max-width:100%;overflow-wrap:anywhere;text-align:left}
 .dayTabs b{white-space:nowrap}
 .dayTabs button:hover,#editTabs button:hover{background:#e1eaf0}
-.dayTabs [aria-pressed=true],#editTabs [aria-pressed=true]{background:var(--ink);color:white}
+.dayTabs button[aria-pressed=true],#editTabs button[aria-pressed=true]{background:var(--ink);color:white}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:6%;padding-top:18px}
 h3{font-size:21px;line-height:1.4;overflow-wrap:anywhere}
 h3 small{font:500 14px/1.5 "Segoe UI",sans-serif;color:var(--grey);margin-left:8px;white-space:nowrap}

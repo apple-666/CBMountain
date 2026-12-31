@@ -39,9 +39,9 @@ function readTrip(trip,en,studio=null) {
   const credits=album.filter(p=>p.work).map(p=>`<li><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.work)}">${esc(p.by)} · ${esc(p.work.replaceAll('_',' '))}</a> · <a href="https://creativecommons.org/${p.license.startsWith('zero')?'publicdomain':'licenses'}/${esc(p.license)}/">CC ${esc(p.license.toUpperCase())}</a></li>`).join('');
   const count=days.reduce((n,d)=>n+d.stops.length,0);
   const image=album.length?`<img id="cover" src="${esc(album[0].src)}" alt="" fetchpriority="high">`:'';
-  const stopList=(day,printOnly=false)=>day.stops.map((stop,i)=>{
-    const clock=esc(stop.time)+(stop.end?' – '+esc(stop.end)+(stop.end<stop.time?' '+t('次日','+1'):''):'');
-    const content=`<span class="duration">${clock}</span><span class="point">${i+1}</span><span class="stopcopy"><b>${esc(stop.name)}</b><span>${esc(stop.note)}</span></span>`;
+  const stopList=(day,printOnly=false)=>(printOnly?day.stops:dailyStops(day)).map((stop,i)=>{
+    const clock=period(stop,en);
+    const content=`<span class="duration">${clock}</span><span class="point">${i+1}</span><span class="stopcopy"><b>${esc(printOnly?stop.name:stop.place||stop.name)}</b><span>${esc(stop.note)}</span></span>`;
     return printOnly?`<div class="stop">${content}</div>`:`<button class="stop" data-stop="${i}">${content}</button>`;
   }).join('');
   root.innerHTML=`
@@ -61,8 +61,10 @@ function readTrip(trip,en,studio=null) {
           <div class="place">${trip.region?icon('pin')+esc(trip.region):''}</div>
           <h1>${esc(trip.title)}</h1>
           <p>${esc(trip.intro)}</p>
-          <div class="facts">${icon('calendar')}${stamp?esc(stamp)+'<i></i>':''}${days.length} ${t('天',days.length===1?'day':'days')}<i></i>${count} ${t('站',count===1?'stop':'stops')}</div>
-          <div class="controls"><a class="whitebtn" href="#journey">${t('查看路线','See itinerary')}${icon('arrow')}</a>
+          <div class="facts">${icon('calendar')}${stamp?esc(stamp)+'<i></i>':''}${days.length} ${t('天',days.length===1?'day':'days')}<i></i>${count} ${t('项安排',count===1?'activity':'activities')}</div>
+          <div class="controls">
+            ${button('timelineOpen',icon('clock')+t('详细时间线','Detailed timeline'),'whitebtn')}
+            ${button('dailyRoute',icon('map')+t('高德每日路线','Daily AMap routes'),'glass')}
             ${studio?button('create',icon('plus')+t('制作我的旅行','Create my trip'),'glass'):''}
           </div>
         </div>
@@ -70,6 +72,7 @@ function readTrip(trip,en,studio=null) {
       </section>
       <div class="wrap" id="journey">
         <div class="journeyHead"><h2>${t('旅行日程','Itinerary')}</h2><div>
+        ${button('dayDetail',icon('clock')+t('详细时间线','Timeline'))}
         ${studio?button('importTrip',icon('upload')+t('AI 行程导入','Import AI plan')):''}
         ${button('printTrip',icon('print')+t('打印行程','Print plan'))}</div></div>
         <div class="dayTabs" role="group" aria-label="${t('选择天数','Select a day')}">
@@ -78,19 +81,33 @@ function readTrip(trip,en,studio=null) {
         <div class="split">
           <section id="schedule" aria-live="polite"></section>
           <div class="mapSide">
-            <div class="mapHead"><span>${icon('map')} ${t('路线示意','Route sketch')}</span>${button('tiles',t('加载街道底图','Load street map'))}</div>
+            <div class="mapSwitch">
+              ${button('amap',icon('map')+t('高德路线','AMap routes'))}
+              ${button('sketch',t('路线示意','Route sketch'))}
+            </div>
+            <p id="flights"></p>
+            <div id="amapArea" hidden>
+              <div class="legBar"><select id="leg" aria-label="${t('选择路段','Route segment')}"></select>
+              <a id="external" target="_blank" rel="noopener noreferrer">${t('高德打开','Open AMap')} ↗</a></div>
+              <div id="embed"></div>
+            </div>
+            <div id="sketchArea">
+            <div class="mapHead"><span>${icon('map')} ${t('站点顺序','Stop order')}</span>${button('tiles',t('加载街道底图','Load street map'))}</div>
             <div id="map"></div>
+            <small id="hint"></small></div>
             <div id="selection"></div>
-            <small id="hint"></small>
+            <small id="mapNotice"></small>
           </div>
         </div>
       </div>
       ${album.length?`<section class="wrap album"><h2>${t('沿途影像','Photo journal')}</h2><div class="pictures">${album.map((p,i)=>`<button aria-label="${t('放大照片','View photo')} ${i+1}" data-photo="${i}"><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.by||trip.title)}"></button>`).join('')}</div></section>`:''}
-      <section class="printOnly">${days.map((day,i)=>`<section><h2>${label(i)}　${esc(day.title)}　${date(i)}</h2>${stopList(day,true)}</section>`).join('')}</section>
+      <section class="printOnly">${days.map((day,i)=>`<section><h2>${label(i)}　${esc(day.title)}　${date(i)}</h2>${summary(day)}${stopList(day,true)}</section>`).join('')}</section>
     </main>
     <footer class="wrap">${brand}<a href="${repo}">${t('在 GitHub 上查看源码','Source on GitHub')}</a>
       ${credits?`<details><summary>${t('照片来源与许可','Photo credits')}</summary><ul>${credits}</ul></details>`:''}
     </footer>
+    <dialog id="timeline" aria-label="${t('详细时间线','Detailed timeline')}"></dialog>
+    <div id="printGrid"></div>
     <dialog id="light"><button id="dismiss" aria-label="${t('关闭','Close')}">${icon('close')}</button><img alt=""><div>${direction('prev','back')}<span></span>${direction('next','forward')}</div></dialog>`;
 
   q('#lang').onclick=()=>studio ? studio.language() : readTrip(trip,!en);
@@ -143,21 +160,31 @@ function readTrip(trip,en,studio=null) {
     }).on('tileerror',()=>{hint.textContent=t('街道底图未加载，可继续查看路线。','Tiles unavailable. The route is still visible.')}).addTo(map);
     tiles.hidden=true;
   };
-  function dayView(index) {
+  let currentDay=0;
+  const routes=routeUI(t,()=>dayView(currentDay,false));
+  function dayView(index,openRoute) {
+    currentDay=index;
     const day=days[index];
+    const stops=dailyStops(day);
+    routes.update(stops,openRoute);
+    const mainland=stops.some(s=>s.lat!=null&&s.lng>=73&&s.lng<=135&&s.lat>=18&&s.lat<=54&&s.lng<=(s.lat<38?123:135));
+    q('#dailyRoute').innerHTML=icon('map')+(mainland&&!q('#amap').disabled?t('高德每日路线','Daily AMap routes'):t('查看每日路线','Daily routes'));
+    q('#dailyRoute').onclick=()=>{
+      if(mainland&&!q('#amap').disabled)routes.show();
+      q('#journey').scrollIntoView();
+    };
     all('[data-day]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
-    q('#schedule').innerHTML=`<h3>${esc(day.title)} <small>${date(index)}</small></h3>${stopList(day)}`;
+    q('#schedule').innerHTML=`<h3>${esc(day.title)} <small>${date(index)}</small></h3><div class="dayNotes">${summary(day)}</div>${stopList(day)}`;
     arrange=null;
     markers=[];
     group.clearLayers();
-    const stops=day.stops;
     const coords=stops.map(s=>s.lat==null?null:[s.lat,s.lng]);
     const points=coords.filter(Boolean);
     hint.textContent=file?t('离线示意图。连线仅表示顺序。','Offline sketch. Lines show stop order.'):tip;
     if(points.length<stops.length)hint.textContent=t('仅标注已填写坐标的地点。','Only geotagged stops are plotted. ')+hint.textContent;
     mapEl.hidden=!points.length;
     tiles.hidden=street || file || !points.length;
-    if(points.length) {
+    if(points.length&&!q('#sketchArea').hidden) {
       map.invalidateSize();
       map.fitBounds(points,{padding:[38,38],maxZoom:15,animate:false});
       L.polyline(points,{color:'#ed512f',weight:3,dashArray:'6 7',interactive:false}).addTo(group);
@@ -167,10 +194,14 @@ function readTrip(trip,en,studio=null) {
 
       all('[data-stop]').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
       markers.forEach((m,k)=>{m.getElement().classList.toggle('chosen',k===i);m.setZIndexOffset(k===i?1000:0)});
-      if(pan&&coords[i])map.panInside(markers[i].getLatLng(),{padding:[32,32],animate:false});
+      if(pan&&markers[i])map.panInside(markers[i].getLatLng(),{padding:[32,32],animate:false});
       const link=coords[i]?`https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lng}#map=15/${s.lat}/${s.lng}`:`https://www.openstreetmap.org/search?query=${encodeURIComponent(s.name)}`;
-      q('#selection').innerHTML=`<b>${i+1}. ${esc(s.name)}</b><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${t('打开地图','Open map')} ↗</a>`;
+      const url=coords[i]&&mainland?`https://uri.amap.com/marker?position=${s.lng},${s.lat}&coordinate=wgs84&name=${amapName(s)}&src=TripCanvas`:link;
+      q('#selection').innerHTML=`<b>${i+1}. ${esc(s.place||s.name)}</b><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${url===link?t('打开地图','Open map'):t('高德定位','AMap pin')} ↗</a>`;
     }
+    // Fit and lay out Leaflet markers only when the sketch has a visible size.
+    all('[data-stop]').forEach((b,i)=>b.onclick=()=>select(i,true));
+    if(q('#sketchArea').hidden){select(0,false);return}
     coords.forEach((pos,i)=>{
       if(!pos)return;
       const mark=L.marker(pos,{title:stops[i].name,icon:L.divIcon({className:'dot',html:String(i+1),iconSize:[32,32]})});
@@ -203,9 +234,13 @@ function readTrip(trip,en,studio=null) {
       });
     };
     arrange();
-    all('[data-stop]').forEach((b,i)=>b.onclick=()=>select(i,true));
     select(0,false);
   }
   all('[data-day]').forEach((b,i)=>b.onclick=()=>dayView(i));
+  timelineUI({days,en,t,label,date,active:()=>currentDay,showDay(i){
+    dayView(i);
+    q('[data-day][aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'});
+    q('#journey').scrollIntoView();
+  }});
   dayView(0);
 }

@@ -47,7 +47,7 @@ function validate(raw) {
   const days=raw.days.map((day,i)=>{
     const path='days['+i+']';
     if(!Array.isArray(day?.stops)||!day.stops.length||day.stops.length>40)fail(path,t('每天需要 1 至 40 站','Provide 1–40 stops'));
-    let previous='';
+    let previous=-1;
     const stops=day.stops.map((s,j)=>{
       const here=path+'.stops['+j+']';
       const name=text(s?.name,here+'.name',90,true);
@@ -55,19 +55,27 @@ function validate(raw) {
       const end=text(s.end,here+'.end',5);
       const valid=/^([01]\d|2[0-3]):[0-5]\d$/;
       if(!valid.test(time)||(end&&!valid.test(end))||time===end)fail(here,t('使用 24 小时时间，起止不能相同','Use distinct HH:MM times'));
-      if(time<previous)fail(here,t('请按时间排序并检查重叠','Check time order and overlaps'));
-      previous=end&&end<time?'24:00':(end||time);
+      const nextDay=s.nextDay===true;
+      const range=rangeFor({time,end,nextDay});
+      if(range.start<previous||range.end>2880)fail(here,t('请按时间排序并检查重叠','Check time order and overlaps'));
+      previous=range.end;
       const lat=s.lat===''||s.lat==null?null:s.lat;
       const lng=s.lng===''||s.lng==null?null:s.lng;
       if(!(lat===null&&lng===null)&&!(Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=85&&Math.abs(lng)<=180))
         fail(here,t('纬度 ±85 与经度 ±180 需成对填写','Enter latitude ±85 and longitude ±180 together'));
-      return {name,time,end,note:text(s.note,here+'.note',420),lat,lng};
+      const category=s.category??'sight';
+      if(typeof category!=='string'||!Object.hasOwn(categories,category))fail(here,t('未知活动类别','Unknown category'));
+      return {name,time,end,note:text(s.note,here+'.note',420),lat,lng,category,nextDay,
+        place:text(s.place,here+'.place',90),optional:s.optional===true,
+        byAir:s.byAir===true,startHere:s.startHere===true};
     });
-    return {title:text(day.title,path+'.title',70,true),stops};
+    if(stops.filter(s=>s.startHere).length>1)fail(path,t('只能选择一个出发地','Choose just one start'));
+    return {title:text(day.title,path+'.title',70,true),stops,
+      hotel:text(day.hotel,path+'.hotel',120),meals:text(day.meals,path+'.meals',120),tip:text(day.tip,path+'.tip',180)};
   });
   for(let i=1;i<days.length;i++){
     const last=days[i-1].stops.at(-1);
-    if(last.end && last.end<last.time && days[i].stops[0].time<last.end)
+    if(rangeFor(last).end>1440+rangeFor(days[i].stops[0]).start)
       fail('days['+i+']',t('与前一晚行程重叠','Overlaps the previous night'));
   }
   const images=raw.photos??[];
@@ -303,15 +311,43 @@ function editTrip(input) {
         work.days.splice(day,1);day=Math.max(0,day-1);dirty=true;days();
       }
     };
+    const meta=document.createElement('div');
+    meta.className='metaFields';
+    field(d,'hotel',t('住宿','Lodging'),'text',meta);
+    field(d,'meals',t('用餐','Meals'),'text',meta);
+    field(d,'tip',t('当天提示','Day notes'),'text',meta);
+    events.append(meta);
     d.stops.forEach((s,i)=>{
       const card=document.createElement('fieldset');
       card.innerHTML=`<legend>${t('站点 ','Stop ')}${i+1}</legend><button class="del" ${d.stops.length===1?'disabled':''}>${t('移除','Remove')}</button>`;
-      field(s,'name',t('地点','Place'),'text',card);
+      field(s,'name',t('活动或地点','Activity or place'),'text',card);
       field(s,'time',t('开始','From'),'time',card);
       field(s,'end',t('结束（可选）','End (optional)'),'time',card);
       field(s,'note',t('备注','Note'),'text',card);
       field(s,'lat',t('纬度（可选）','Latitude'),'number',card);
       field(s,'lng',t('经度（可选）','Longitude'),'number',card);
+      field(s,'place',t('地图地点名（可选）','Map label (optional)'),'text',card);
+      const category=document.createElement('label');
+      category.textContent=t('活动类别','Category');
+      const select=document.createElement('select');
+      Object.entries(categories).forEach(([id,[zh,english]])=>select.add(new Option(t(zh,english),id)));
+      select.value=s.category||'sight';
+      select.onchange=()=>{s.category=select.value;dirty=true};
+      category.append(select);
+      card.append(category);
+      const flags=document.createElement('div');
+      flags.className='flags';
+      for(const [key,title] of [['optional',t('自选','Optional')],['nextDay',t('次日开始','Starts next day')],
+        ['byAir',t('飞抵此站','Arrive by air')],['startHere',t('当天也从此处出发','Also start here')]]){
+        const check=document.createElement('input');
+        check.type='checkbox';
+        check.checked=!!s[key];
+        check.name=key;
+        check.onchange=()=>{s[key]=check.checked;dirty=true};
+        const flag=document.createElement('label');
+        flag.append(check,title);flags.append(flag);
+      }
+      card.append(flags);
       if(location.protocol!=='file:'){
         const picker=document.createElement('button');
         picker.className='pick';
@@ -331,7 +367,7 @@ function editTrip(input) {
       if(d.stops.length>=40)return error(t('每天最多 40 站','Limit 40 stops per day'));
       const last=d.stops.at(-1);
       const time=last.end||String(Math.min(23,Number(last.time.slice(0,2))+1)).padStart(2,'0')+':00';
-      d.stops.push({...blankStop(),time});dirty=true;days();
+      d.stops.push({...blankStop(),time,nextDay:!!last.nextDay||!!(last.end&&last.end<last.time)});dirty=true;days();
       all('input[name=name]').at(-1).focus();
     };
   }

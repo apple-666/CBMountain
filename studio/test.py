@@ -63,9 +63,68 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as temp:
         assert not new.locator('#edit,#templates,#download').count()
         new.eval_on_selector_all("img[src]","els=>Promise.all(els.map(i=>{i.loading='eager';return i.decode()}))")
         assert new.locator('#cover').evaluate('i=>i.naturalWidth>0')
+        new.locator('#timelineOpen').click()
+        assert new.locator('#timeline[open] .block').count()==(75 if title=='长白山与延吉' else 3)
+        new.keyboard.press('Escape')
         new.locator('#lang').click()
         new.close()
 
+    assert page.locator('#timelineOpen').count()==1, 'Missing detailed timeline'
+    page.route('https://www.amap.com/**',lambda route:route.abort())
+    click('#timelineOpen')
+    assert page.locator('#timeline[open] .block').count()==75
+    assert page.locator('#timeline .lane').count()==4
+    assert page.locator('#timeline .legend span').count()==11
+    assert page.locator('#timeline .block.opt').count()==3
+    print('PASS original timeline, time scale, optional activities and route links')
+    assert page.locator('.block').last.get_attribute('aria-label').find('次日')>=0
+    assert page.locator('.block').nth(6).bounding_box()['height']>page.locator('.block').nth(3).bounding_box()['height']*3
+    click('#zoomTime')
+    click('#zoomTime')
+    page.evaluate("window.print=()=>{}")
+    click('#tlPrint')
+    page.set_viewport_size({'width':1032,'height':1496})
+    page.emulate_media(media='print')
+    assert page.locator('#printGrid .block').count()==75
+    assert page.locator('#printGrid').is_visible()
+    assert page.eval_on_selector_all('#printGrid .laneTitle','els=>els.every(e=>e.scrollHeight<=e.clientHeight+1)')
+    assert page.pdf(prefer_css_page_size=True,print_background=True).startswith(b'%PDF')
+    page.emulate_media(media='screen')
+    page.evaluate("window.dispatchEvent(new Event('afterprint'));delete window.print")
+    page.set_viewport_size({'width':390,'height':844})
+    assert page.locator('#printGrid .block').count()==0
+    click('[data-jump="1"]')
+    click('#timeline .lane:nth-of-type(2) .block:nth-of-type(10)')
+    assert '天池' in page.locator('#detail').inner_text()
+    click('#showRoute')
+    assert page.locator('[data-day="1"]').get_attribute('aria-pressed')=='true'
+    click('#amap')
+    from urllib.parse import urlsplit,parse_qs
+    def route_query():
+        url=urlsplit(page.locator('#amapFrame').get_attribute('src'))
+        assert url.hostname=='www.amap.com' and url.path=='/ssr/embed/dir'
+        return parse_qs(url.query)
+    params=route_query()
+    assert '天池' in params['via'][0] and '酒店' in params['from'][0]
+    assert len(params['via'][0].split(';'))==9
+    page.select_option('#leg',index=1)
+    assert 'via' not in route_query() and route_query()['to'][0]==params['via'][0].split(';')[0]
+    page.select_option('#leg',index=0)
+    assert route_query()==params
+    click('[data-day="0"]')
+    page.hover('[data-day="0"]')
+    active_bg=page.locator('[data-day="0"]').evaluate('b=>getComputedStyle(b).backgroundColor')
+    assert active_bg=='rgb(20, 47, 61)', active_bg
+    assert '延吉' in route_query()['from'][0] and '浦东' not in str(route_query())
+    click('[data-day="3"]')
+    assert '延吉' in route_query()['to'][0] and '浦东' not in str(route_query())
+    click('#sketch')
+    assert page.eval_on_selector_all('#map .dot',"""els=>els.length===9 && els.every(e=>{
+        const r=e.getBoundingClientRect(), box=document.querySelector('#map').getBoundingClientRect();
+        return r.x>=box.x && r.right<=box.right && r.y>=box.y && r.bottom<=box.bottom
+    })"""),'Returning from AMap should show every stop'
+    assert page.evaluate("""dailyStops({stops:[{name:'Market',lat:42,lng:128},
+        {name:'Hotel',lat:43,lng:128,startHere:true}]}).map(s=>s.name)""")==['Hotel','Market','Hotel']
     click('#after')
     assert '02 /' in page.locator('#slide').inner_text()
     click('[data-photo="2"]')
@@ -73,11 +132,11 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as temp:
     page.keyboard.press('Escape')
     assert not page.locator('#light').is_visible()
     click('[data-day="1"]')
-    click('[data-stop="2"]')
+    click('[data-stop="4"]')
     assert '天池' in page.locator('#selection').inner_text()
     click('#map .dot:first-child')
-    assert '雾凇' in page.locator('#selection').inner_text()
-    assert page.locator('#map .dot').count()==4
+    assert '酒店' in page.locator('#selection').inner_text()
+    assert page.locator('#map .dot').count()==11
     centers=page.eval_on_selector_all('#map .dot','els=>els.map(m=>[m.getBoundingClientRect().x,m.getBoundingClientRect().y])')
     import math
     assert min(math.dist(a,b) for i,a in enumerate(centers) for b in centers[i+1:])>=32
@@ -87,7 +146,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as temp:
     page.locator('.pick').first.click()
     page.locator('#picker').click(position={'x':150,'y':120})
     click('#picker + .panelFoot button')
-    assert page.locator('input[name=lat]').first.input_value()!='42.447'
+    assert page.locator('input[name=lat]').first.input_value()!='42.426'
     click('#addDay')
     click('#save')
     assert page.locator('#error').inner_text()
@@ -141,6 +200,14 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as temp:
     click('#save')
     page.wait_for_selector('#panel',state='hidden')
     assert page.locator('h1').inner_text()=='长白山与延吉'
+    click('#edit')
+    page.locator('#events [name=name]').first.fill('整理行装')
+    click('#save')
+    page.wait_for_selector('#panel',state='hidden')
+    click('#timelineOpen')
+    assert '整理行装' in page.locator('#detail').inner_text()
+    click('#tlClose')
+    assert json.loads(download('json').read_text(encoding='utf8'))['days'][0]['stops'][0]['name']=='整理行装'
     page.set_viewport_size({'width':360,'height':780})
     click('#create')
     title='A <b>行程</b> & my trip'
@@ -165,6 +232,10 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as temp:
     page.wait_for_selector('#panel',state='hidden')
     assert page.locator('h1').inner_text()==title
     assert page.locator('#map').is_hidden()
+    click('#timelineOpen')
+    height=page.locator('#timeline .block').last.bounding_box()['height']
+    assert height>=20, height
+    click('#tlClose')
     assert '次日' in page.locator('#schedule').inner_text()
     fit()
     page.reload(wait_until='networkidle')

@@ -1,0 +1,629 @@
+[
+  {
+    "title": "初见二道白河|Into Erdaobaihe",
+    "hotel": "二道白河镇 · 金水鹤温泉酒店（四钻 · 占床含温泉）|Jinshuihe Hot Springs Hotel",
+    "meals": "早 — · 午 — · 晚 自理|Meals at own expense",
+    "tip": "✈ DEMO01 08:15–11:00 · 温泉 18:30–20:00，泳装随身|DEMO01 08:15–11:00 · Pack swimwear for the evening.",
+    "stops": [
+      {
+        "time": "05:15",
+        "end": "05:30",
+        "category": "rest",
+        "name": "起床 · 行装最后检查|Wake up and check bags",
+        "note": "身份证 · 泳装 · 暖贴 · 充电宝|"
+      },
+      {
+        "time": "05:30",
+        "end": "06:15",
+        "category": "taxi",
+        "name": "打车 → 浦东机场 T1|Taxi to Pudong T1",
+        "note": "约 45 分钟 · 清晨路况好，留足冗余|"
+      },
+      {
+        "time": "06:15",
+        "end": "06:50",
+        "category": "flight",
+        "name": "值机 · 行李托运|Check-in and baggage drop",
+        "note": "值机柜台 · 8 人团集合，带好身份证|",
+        "place": "浦东机场 T1|Pudong T1",
+        "lat": 31.15,
+        "lng": 121.801
+      },
+      {
+        "time": "06:50",
+        "end": "07:25",
+        "category": "flight",
+        "name": "安检 · 步行至登机口|Security and walk to the gate",
+        "note": "今日早餐不含，可在机场购买带上飞机|"
+      },
+      {
+        "time": "07:25",
+        "end": "07:45",
+        "category": "flight",
+        "name": "候机|Wait at the gate"
+      },
+      {
+        "time": "07:45",
+        "end": "08:15",
+        "category": "flight",
+        "name": "登机 · 推出滑行|Board and taxi"
+      },
+      {
+        "time": "08:15",
+        "end": "11:00",
+        "category": "flight",
+        "name": "DEMO01 浦东T1 → 延吉朝阳川|DEMO01 · Pudong to Yanji",
+        "note": "飞行约 2 小时 45 分 · 含机上餐食|"
+      },
+      {
+        "time": "11:00",
+        "end": "11:20",
+        "category": "flight",
+        "name": "落地 · 滑行 · 下机|Land and disembark",
+        "place": "延吉朝阳川机场|Yanji Airport",
+        "lat": 42.8828,
+        "lng": 129.4513,
+        "byAir": true
+      },
+      {
+        "time": "11:20",
+        "end": "12:00",
+        "category": "flight",
+        "name": "取行李 · 接机集合|Baggage claim and pick-up",
+        "note": "出口举牌集合 · 换乘旅游大巴|"
+      },
+      {
+        "time": "12:00",
+        "end": "14:00",
+        "category": "bus",
+        "name": "旅游大巴 → 二道白河镇|Coach to Erdaobaihe",
+        "note": "车程约 2 小时 · 午餐不含，可提前备干粮|"
+      },
+      {
+        "time": "14:00",
+        "end": "14:45",
+        "category": "meal",
+        "name": "午餐（自理）|Lunch",
+        "note": "镇上餐馆 · 东北菜 / 朝鲜族料理|"
+      },
+      {
+        "time": "14:50",
+        "end": "15:20",
+        "category": "hotel",
+        "name": "入住 · 金水鹤温泉酒店|Check in at Jinshuihe Hotel",
+        "note": "占床赠送火山温泉一次，今晚使用|",
+        "place": "金水鹤温泉酒店|Jinshuihe Hotel",
+        "lat": 42.426,
+        "lng": 128.12
+      },
+      {
+        "time": "15:20",
+        "end": "17:15",
+        "category": "rest",
+        "name": "房间休整 · 自由活动|Rest in the room",
+        "note": "补觉回血 · 充电 · 窗边看雪|"
+      },
+      {
+        "time": "17:30",
+        "end": "18:20",
+        "category": "meal",
+        "name": "晚餐（自理）|Dinner"
+      },
+      {
+        "time": "18:30",
+        "end": "20:00",
+        "category": "spa",
+        "name": "♨ 长白山火山真温泉|Volcanic hot springs",
+        "note": "酒店室内温泉+泳池 18:30–20:00 · 硫磺矿物泉 60–80℃ · 自备泳装|"
+      },
+      {
+        "time": "20:10",
+        "end": "21:10",
+        "category": "sight",
+        "name": "夜游 · 长白山恩都里|Evening at Enduli",
+        "note": "满族民俗国风街区 · 萨满鼓 · 火舞 · 仙女巡游（自由活动 60 分钟）|",
+        "place": "长白山恩都里|Enduli",
+        "lat": 42.418,
+        "lng": 128.104
+      },
+      {
+        "time": "21:10",
+        "end": "21:30",
+        "category": "walk",
+        "name": "漫步返回酒店|Walk back to the hotel"
+      },
+      {
+        "time": "22:30",
+        "end": "00:00",
+        "category": "sleep",
+        "name": "入睡|Sleep",
+        "note": "明早 06:30 起 · 赶雾凇漂流晨雾|"
+      }
+    ]
+  },
+  {
+    "title": "雾凇与天池|Frost & Heaven Lake",
+    "hotel": "二道白河镇 · 金水鹤温泉酒店（第 2 晚）|Jinshuihe Hotel · Night 2",
+    "meals": "早 酒店 · 午 自理 · 晚 自理|Hotel breakfast · Other meals on your own",
+    "tip": "🏔 今日核心：天池 · 能否看到取决于天气|The summit may close in poor weather.",
+    "stops": [
+      {
+        "time": "06:30",
+        "end": "07:00",
+        "category": "rest",
+        "name": "起床 · 穿戴|Get dressed for winter",
+        "note": "防水外层 + 雪靴 · 手机贴暖贴防冻关机|",
+        "place": "金水鹤温泉酒店|Jinshuihe Hotel",
+        "lat": 42.426,
+        "lng": 128.12
+      },
+      {
+        "time": "07:00",
+        "end": "07:15",
+        "category": "taxi",
+        "name": "车赴雾凇漂流点|Car to the river",
+        "note": "二道白河镇内，车程约 10 分钟|"
+      },
+      {
+        "time": "07:15",
+        "end": "08:15",
+        "category": "sight",
+        "name": "🛶 长白山雾凇漂流|Changbai frost rafting",
+        "note": "换防水装备 · 漂流约 40 分钟 · 晨雾 + 两岸雾凇，冬日限定仙境|",
+        "place": "雾凇漂流|Frost rafting",
+        "lat": 42.447,
+        "lng": 128.155
+      },
+      {
+        "time": "08:15",
+        "end": "08:35",
+        "category": "taxi",
+        "name": "返回酒店|Return to hotel"
+      },
+      {
+        "time": "08:35",
+        "end": "09:00",
+        "category": "meal",
+        "name": "酒店早餐|Hotel breakfast",
+        "note": "07:00–09:00 供应 · 吃暖和 · 备上山干粮零食|",
+        "place": "金水鹤温泉酒店|Jinshuihe Hotel",
+        "lat": 42.426,
+        "lng": 128.12
+      },
+      {
+        "time": "09:25",
+        "end": "09:55",
+        "category": "bus",
+        "name": "大巴 → 北景区山门|Coach to north entrance",
+        "note": "车程约 30 分钟|"
+      },
+      {
+        "time": "10:00",
+        "end": "10:20",
+        "category": "sight",
+        "name": "检票 · 换乘环保车|Tickets and shuttle",
+        "note": "门票 + 摆渡车已含|",
+        "place": "北景区山门|North entrance",
+        "lat": 42.226,
+        "lng": 128.101
+      },
+      {
+        "time": "10:20",
+        "end": "11:00",
+        "category": "bus",
+        "name": "环保车上山|Mountain shuttle",
+        "note": "观垂直景观带 · 一天两个季节|"
+      },
+      {
+        "time": "11:00",
+        "end": "11:35",
+        "category": "bus",
+        "name": "倒站车 · 登主峰|Transfer to summit vehicle",
+        "note": "到站车 80 元已含 · 连续盘山弯道|"
+      },
+      {
+        "time": "11:35",
+        "end": "12:20",
+        "category": "sight",
+        "name": "🏔 长白山天池 · 天文峰|Heaven Lake · Tianwen Peak",
+        "note": "海拔 2691 米 · 火山口湖 · 天气恶劣会关闭，届时退到站车费|",
+        "place": "长白山天池|Heaven Lake",
+        "lat": 42.018,
+        "lng": 128.066
+      },
+      {
+        "time": "12:20",
+        "end": "12:50",
+        "category": "bus",
+        "name": "倒站车下山 · 换环保车|Ride down and transfer"
+      },
+      {
+        "time": "12:50",
+        "end": "13:20",
+        "category": "meal",
+        "name": "午餐（自理）|Lunch",
+        "note": "自带干粮 / 山上休息点简餐|"
+      },
+      {
+        "time": "13:20",
+        "end": "13:40",
+        "category": "bus",
+        "name": "环保车 → 瀑布区|Shuttle to waterfall"
+      },
+      {
+        "time": "13:40",
+        "end": "14:40",
+        "category": "sight",
+        "name": "💦 长白瀑布 · 聚龙泉 · 温泉鸡蛋|Changbai Falls and hot springs",
+        "note": "落差 68 米 · 露天温泉群 · 步行往返约 1 小时|",
+        "place": "长白瀑布|Changbai Falls",
+        "lat": 42.049,
+        "lng": 128.061
+      },
+      {
+        "time": "14:40",
+        "end": "15:00",
+        "category": "bus",
+        "name": "环保车 → 绿渊潭|Shuttle to Luyuantan"
+      },
+      {
+        "time": "15:00",
+        "end": "15:30",
+        "category": "sight",
+        "name": "🌲 绿渊潭|Green Abyss Pool",
+        "note": "幽深绿谷 · 碧潭雪松|",
+        "place": "绿渊潭|Green Abyss Pool",
+        "lat": 42.062,
+        "lng": 128.08
+      },
+      {
+        "time": "15:30",
+        "end": "15:50",
+        "category": "bus",
+        "name": "环保车 → 小天池|Shuttle to Little Heaven Lake"
+      },
+      {
+        "time": "15:50",
+        "end": "16:20",
+        "category": "sight",
+        "name": "🎬 小天池|Little Heaven Lake",
+        "note": "《雪山飞狐》拍摄基地|",
+        "place": "小天池|Little Heaven Lake",
+        "lat": 42.064,
+        "lng": 128.078
+      },
+      {
+        "time": "16:20",
+        "end": "16:50",
+        "category": "bus",
+        "name": "环保车返回山门|Return to entrance",
+        "place": "北景区山门|North entrance",
+        "lat": 42.226,
+        "lng": 128.101
+      },
+      {
+        "time": "17:00",
+        "end": "17:25",
+        "category": "bus",
+        "name": "大巴返回二道白河镇|Coach to town"
+      },
+      {
+        "time": "17:40",
+        "end": "18:20",
+        "category": "meal",
+        "name": "晚餐（自理）|Dinner"
+      },
+      {
+        "time": "18:30",
+        "end": "20:00",
+        "category": "spa",
+        "name": "♨ 酒店温泉 · 二刷|Hotel hot springs",
+        "note": "室内温泉+泳池 18:30–20:00 · 走了一天山，泡汤解乏|"
+      },
+      {
+        "time": "20:10",
+        "end": "21:30",
+        "category": "free",
+        "name": "🏮 云顶市集 · 长白万巷步行街|Yunding night market",
+        "note": "冰糖葫芦 · 烤地瓜 · 粘豆包 · 手作文创 · 顺路打卡稻米驿站|",
+        "place": "云顶市集|Yunding Market",
+        "lat": 42.413,
+        "lng": 128.112
+      },
+      {
+        "time": "21:30",
+        "end": "21:50",
+        "category": "walk",
+        "name": "漫步返回酒店|Walk back to hotel",
+        "place": "金水鹤温泉酒店|Jinshuihe Hotel",
+        "lat": 42.426,
+        "lng": 128.12
+      },
+      {
+        "time": "22:30",
+        "end": "00:00",
+        "category": "sleep",
+        "name": "入睡|Sleep",
+        "note": "明日 07:30 起 · 退房转场延吉|"
+      }
+    ]
+  },
+  {
+    "title": "穿过雪岭|Across the snowfields",
+    "hotel": "延吉市区 · 星程酒店|Xingcheng Hotel · Yanji",
+    "meals": "早 酒店 · 午 含（团餐）· 晚 自理|Hotel breakfast and group lunch",
+    "tip": "🦌 雪岭娱乐项目与晚间洗浴均为自费|Snow activities and spa are optional.",
+    "stops": [
+      {
+        "time": "07:30",
+        "end": "07:50",
+        "category": "rest",
+        "name": "起床 · 整理行李|Wake up and pack",
+        "note": "检查遗落物品 · 行李随大巴|"
+      },
+      {
+        "time": "07:50",
+        "end": "08:30",
+        "category": "meal",
+        "name": "酒店早餐|Hotel breakfast"
+      },
+      {
+        "time": "08:30",
+        "end": "08:45",
+        "category": "hotel",
+        "name": "退房 · 行李装车|Check out and load luggage",
+        "place": "金水鹤温泉酒店|Jinshuihe Hotel",
+        "lat": 42.426,
+        "lng": 128.12
+      },
+      {
+        "time": "09:00",
+        "end": "10:10",
+        "category": "sight",
+        "name": "🦌 雪绒花乐园 · 驯鹿园|Reindeer park",
+        "note": "手持苔藓喂驯鹿 · 鄂温克撮罗子 · 北欧风合影 · 偶遇梅花鹿|",
+        "place": "雪绒花驯鹿园|Reindeer park",
+        "lat": 42.365,
+        "lng": 128.258
+      },
+      {
+        "time": "10:20",
+        "end": "11:20",
+        "category": "bus",
+        "name": "车赴雪岭景区|Coach to Xueling",
+        "note": "车程约 1 小时 · 安图与和龙交界 · 仙峰国家森林公园|"
+      },
+      {
+        "time": "11:20",
+        "end": "12:30",
+        "category": "sight",
+        "name": "❄ 雪岭 · 木栈道穿行雪原|Forest boardwalk",
+        "note": "老爷岭「小雪乡」· 雾凇带 · 雪蘑菇 · 晴日远眺长白山主峰|",
+        "place": "雪岭景区|Xueling",
+        "lat": 42.47,
+        "lng": 128.55
+      },
+      {
+        "time": "12:30",
+        "end": "13:20",
+        "category": "meal",
+        "name": "午餐（含 · 团餐）|Group lunch"
+      },
+      {
+        "time": "13:20",
+        "end": "14:20",
+        "category": "free",
+        "name": "🛷 雪岭深度游（自选自费）|Snowfield activities",
+        "note": "雪地摩托 / 马拉爬犁穿越林海 · 与驯鹿近距离互动|",
+        "optional": true
+      },
+      {
+        "time": "14:30",
+        "end": "15:30",
+        "category": "bus",
+        "name": "车赴延吉市区|Coach to Yanji",
+        "note": "车程约 1 小时 · 「北方小韩国」朝鲜族过半|"
+      },
+      {
+        "time": "15:30",
+        "end": "16:00",
+        "category": "hotel",
+        "name": "入住 · 延吉星程酒店|Xingcheng Hotel check-in",
+        "place": "延吉星程酒店|Xingcheng Hotel",
+        "lat": 42.91,
+        "lng": 129.508
+      },
+      {
+        "time": "16:10",
+        "end": "17:30",
+        "category": "walk",
+        "name": "🚶 延边大学 City Walk · 弹幕墙|Yanbian University and neon signs",
+        "note": "满街韩文招牌 · 手持延吉限定咖啡 · 氛围感打卡|",
+        "place": "延边大学|Yanbian University",
+        "lat": 42.912,
+        "lng": 129.493
+      },
+      {
+        "time": "17:40",
+        "end": "19:10",
+        "category": "meal",
+        "name": "晚餐（自理）· 延吉烤肉|Barbecue dinner",
+        "note": "大叹号啤酒屋 / 釜元烤肉串吧 / 百年石锅饭|"
+      },
+      {
+        "time": "19:20",
+        "end": "20:40",
+        "category": "free",
+        "name": "🌃 延吉夜景|Yanji by night",
+        "note": "弹幕墙夜景 · 市场小吃 · 韩风街拍|"
+      },
+      {
+        "time": "20:50",
+        "end": "22:20",
+        "category": "spa",
+        "name": "🧖 朝鲜式洗浴（自选）|Korean spa",
+        "note": "银浦洗浴：搓澡 + 汗蒸几十元 · 提供一次性洗漱用品|",
+        "optional": true,
+        "place": "银浦洗浴|Yinpu Spa",
+        "lat": 42.892,
+        "lng": 129.496
+      },
+      {
+        "time": "22:30",
+        "end": "00:00",
+        "category": "sleep",
+        "name": "回酒店入睡|Return and sleep",
+        "note": "早起者明日 05:00 可赴水上市场|"
+      }
+    ]
+  },
+  {
+    "title": "延吉的早与晚|A day in Yanji",
+    "hotel": "—（当晚跨日到家）|Home after midnight",
+    "meals": "早 酒店 · 午 / 晚 自理|Hotel breakfast · Other meals on your own",
+    "tip": "✈ DEMO02 19:50–23:00 · 早起可赶水上市场 05:00|Morning market from 05:00 · DEMO02 departs at 19:50.",
+    "stops": [
+      {
+        "time": "05:00",
+        "end": "07:00",
+        "category": "free",
+        "name": "🌅 水上市场早市（自选）|Riverside morning market",
+        "note": "营业约 05:00–08:00 · 泡菜 · 大酱 · 打糕 · 雪浓汤 · 三语交织的烟火气|",
+        "optional": true,
+        "place": "水上市场|Riverside Market",
+        "lat": 42.914,
+        "lng": 129.502
+      },
+      {
+        "time": "07:30",
+        "end": "08:10",
+        "category": "meal",
+        "name": "酒店早餐|Hotel breakfast",
+        "note": "未赶早市者睡到自然醒|",
+        "place": "延吉星程酒店|Xingcheng Hotel",
+        "lat": 42.91,
+        "lng": 129.508,
+        "startHere": true
+      },
+      {
+        "time": "08:30",
+        "end": "09:00",
+        "category": "hotel",
+        "name": "整理行李 · 退房|Pack and check out"
+      },
+      {
+        "time": "09:10",
+        "end": "10:40",
+        "category": "sight",
+        "name": "🏘 延吉中国朝鲜民俗村|Korean Folk Village",
+        "note": "依山伴水民族村寨 · 荡秋千 · 压跷跷板 · 打糕制作体验 · 自选自费朝鲜族服装写真|",
+        "place": "延吉民俗村|Folk Village",
+        "lat": 42.879,
+        "lng": 129.524
+      },
+      {
+        "time": "10:50",
+        "end": "11:50",
+        "category": "walk",
+        "name": "📸 弹幕墙地标 · 收官打卡|University photo stop",
+        "note": "满目韩语标牌 · 随手拍韩风大片|",
+        "place": "延边大学|Yanbian University",
+        "lat": 42.912,
+        "lng": 129.493
+      },
+      {
+        "time": "12:00",
+        "end": "13:00",
+        "category": "meal",
+        "name": "午餐（自理）|Lunch",
+        "note": "全州拌饭 / 恩评馆冷面+蜂蜜锅包肉 / 千里马参鸡汤|"
+      },
+      {
+        "time": "13:10",
+        "end": "14:00",
+        "category": "free",
+        "name": "☕ 劳顶笨咖啡（Rotty Bun）|Rotty Bun Coffee",
+        "note": "延吉本土网红咖啡店|",
+        "place": "劳顶笨咖啡|Rotty Bun Coffee",
+        "lat": 42.904,
+        "lng": 129.503
+      },
+      {
+        "time": "14:00",
+        "end": "16:20",
+        "category": "free",
+        "name": "🛍 自由活动 · 采买手信|Shopping for souvenirs",
+        "note": "西市场 / 新兴街特产 · 或回酒店大堂休息|",
+        "place": "延吉西市场|West Market",
+        "lat": 42.907,
+        "lng": 129.504
+      },
+      {
+        "time": "16:40",
+        "end": "17:00",
+        "category": "hotel",
+        "name": "集合 · 行李装车|Meet and load baggage"
+      },
+      {
+        "time": "17:05",
+        "end": "17:35",
+        "category": "taxi",
+        "name": "大巴 → 延吉朝阳川机场|Coach to Yanji Airport",
+        "note": "市区车程约 20–30 分钟|"
+      },
+      {
+        "time": "17:35",
+        "end": "18:15",
+        "category": "flight",
+        "name": "值机 · 行李托运|Check-in and baggage drop",
+        "place": "延吉朝阳川机场|Yanji Airport",
+        "lat": 42.8828,
+        "lng": 129.4513
+      },
+      {
+        "time": "18:15",
+        "end": "18:50",
+        "category": "flight",
+        "name": "安检 · 候机|Security and wait"
+      },
+      {
+        "time": "18:50",
+        "end": "19:35",
+        "category": "flight",
+        "name": "登机|Boarding"
+      },
+      {
+        "time": "19:50",
+        "end": "23:00",
+        "category": "flight",
+        "name": "DEMO02 延吉 → 上海浦东T1|DEMO02 · Yanji to Pudong",
+        "note": "飞行约 3 小时 10 分 · 含机上餐食|"
+      },
+      {
+        "time": "23:00",
+        "end": "23:40",
+        "category": "flight",
+        "name": "落地 · 下机 · 取行李|Land and claim luggage",
+        "place": "浦东机场 T1|Pudong T1",
+        "lat": 31.15,
+        "lng": 121.801,
+        "byAir": true
+      },
+      {
+        "time": "23:45",
+        "end": "00:45",
+        "category": "taxi",
+        "name": "打车回家|Taxi home",
+        "note": "约 1 小时 · 跨日|"
+      },
+      {
+        "time": "00:45",
+        "end": "01:00",
+        "category": "rest",
+        "name": "🏠 到家 · 行程结束|Arrive home",
+        "note": "12月15日 00:45|",
+        "nextDay": true
+      }
+    ]
+  }
+]
